@@ -69,9 +69,12 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
     return () => c.abort()
   }, [])
 
-  // When a jury scenario prefilled the form, put the submit button under the keyboard.
+  // When a jury scenario prefilled the form, show the filled text and put the submit button under the keyboard.
   useEffect(() => {
-    if (initial) refBouton.current?.focus({ preventScroll: true })
+    if (!initial) return
+    const bouton = refBouton.current
+    bouton?.scrollIntoView({ block: 'center' })
+    bouton?.focus({ preventScroll: true })
   }, [initial])
 
   useEffect(() => () => controleur.current?.abort(), [])

@@ -28,3 +28,6 @@ dist-ssr
 .env.*
 !.env.example
 .claude/settings.local.json
+
+# Vercel
+.vercel

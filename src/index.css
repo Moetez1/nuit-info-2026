@@ -119,6 +119,12 @@
     box-shadow: 0 0 0 5px #fff;
     border-radius: 2px;
   }
+  /* Titles and sections that receive focus after navigation are not controls: no ring. */
+  [tabindex="-1"]:focus,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
   ::selection {
     background: var(--klein);
     color: #fff;

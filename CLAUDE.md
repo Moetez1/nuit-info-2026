@@ -7,6 +7,13 @@
 - The jury **visits a live URL**, so the site must be deployed and reachable at all times. Deploy early, then redeploy often.
 - Help: the official Discord, https://discord.gg/JpXAz7A
 
+## Decisions taken (night of 3 Dec)
+- Team **EPI_CyberStein**. National subject chosen: **n° 1, the museum of human achievements 2006–2046** (3 subjects were offered; see `docs/SUJET.md`).
+- Défi worked here: **« Copilote Responsable »** (École Polytechnique de Sousse), brief and checklist in `docs/defis/copilote-responsable.md`. The README maps every requirement to where it is met.
+- AI: **Claude API** (Anthropic SDK, `claude-opus-5-5`, effort `low`), called only from `server/` (Vercel function `api/index.ts`). Key in `.env.local` locally (`scripts/definir-cle.ps1`), Vercel secret in production.
+- Hosting: **Vercel**, deployed with `scripts/deployer.ps1` (no GitHub remote; git stays local).
+- Design: `docs/DESIGN.md` (plaster + Klein blue, Archivo + Newsreader, the 2006–2026–2046 timeline as the one bold element).
+
 ## Priorities (in order)
 1. **A deployed, working app** that clearly answers the subject. A rough feature that is live beats a perfect one that isn't.
 2. **Polish**: it must not look generic or "AI-made" (see Design rules).

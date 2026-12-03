@@ -103,6 +103,9 @@ function GestionNavigation() {
       if (!nouveau && essais < 80) return
       window.clearInterval(id)
       if (titre) titresVus.current.add(titre)
+      // The new page already placed focus itself (e.g. a jury scenario focusing the submit button).
+      const actif = document.activeElement
+      if (actif && actif !== titre && document.getElementById('contenu')?.contains(actif)) return
       if (ancre && allerA(ancre)) return
       if (estPremier) return // first load: leave focus and scroll to the browser
       window.scrollTo(0, 0)
