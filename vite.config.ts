@@ -44,6 +44,28 @@ function apiCopilote(): Plugin {
   }
 }
 
+/** Preloads the interface font so the timeline does not jump when it arrives (CLS). */
+export function prechargerPolice(): Plugin {
+  return {
+    name: 'precharger-police',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const fichier = Object.keys(ctx.bundle ?? {}).find((f) => /archivo-latin-wdth-normal-[\w-]+\.woff2$/.test(f))
+        if (!fichier) return []
+        return [
+          {
+            tag: 'link',
+            attrs: { rel: 'preload', href: `/${fichier}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+            injectTo: 'head-prepend',
+          },
+        ]
+      },
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Server-only secrets from .env.local (no VITE_ prefix, so they are never bundled for the browser).
@@ -53,6 +75,8 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    // prechargerPolice() measured: CLS 0.03 → 0 but LCP +370 ms on slow 4G (bandwidth competition
+    // with the JS bundle). Off until the HTML is prerendered.
     plugins: [react(), tailwindcss(), apiCopilote()],
     resolve: {
       alias: {

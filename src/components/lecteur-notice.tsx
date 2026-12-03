@@ -1,26 +1,22 @@
 import { Square, Volume2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-/** Reads a text aloud with the device's own speech synthesis: offline, no AI, nothing sent. */
+const synthese = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null
+
+/**
+ * Reads a text aloud with the device's own speech synthesis: offline, no AI, nothing sent.
+ * Give it a `key` tied to the text so it resets (and stops reading) when the text changes.
+ */
 export function LecteurNotice({ texte }: { texte: string }) {
-  const [disponible, setDisponible] = useState(false)
   const [enLecture, setEnLecture] = useState(false)
 
-  useEffect(() => {
-    setDisponible('speechSynthesis' in window)
-    return () => window.speechSynthesis?.cancel()
-  }, [])
+  // Stop reading when leaving the page or switching text.
+  useEffect(() => () => synthese?.cancel(), [])
 
-  // Stop reading when the text changes (navigation to another exhibit).
-  useEffect(() => {
-    window.speechSynthesis?.cancel()
-    setEnLecture(false)
-  }, [texte])
-
-  if (!disponible) return null
+  if (!synthese) return null
+  const synth = synthese
 
   function basculer() {
-    const synth = window.speechSynthesis
     if (enLecture) {
       synth.cancel()
       setEnLecture(false)

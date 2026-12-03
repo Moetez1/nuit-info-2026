@@ -112,10 +112,28 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
     refBouton.current?.focus()
   }
 
+  // Erasing is undoable for 10 seconds instead of asking for confirmation.
+  const [efface, setEfface] = useState<ParcoursResultat | null>(null)
+  const refRetablir = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!efface) return
+    const id = window.setTimeout(() => setEfface(null), 10_000)
+    return () => window.clearTimeout(id)
+  }, [efface])
+
   function effacer() {
+    setEfface(parcours)
     enregistrerVisite(null)
-    setAnnonce('Parcours effacé.')
-    refBouton.current?.focus()
+    setAnnonce('Parcours effacé. Vous pouvez le rétablir pendant 10 secondes.')
+    requestAnimationFrame(() => refRetablir.current?.focus())
+  }
+
+  function retablir() {
+    if (!efface) return
+    enregistrerVisite(efface)
+    setEfface(null)
+    setAnnonce('Parcours rétabli.')
+    requestAnimationFrame(() => refTitreResultat.current?.focus())
   }
 
   const chargement = statut === 'chargement'
@@ -140,7 +158,7 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
 
       <form onSubmit={soumettre} aria-busy={chargement} className="mt-6 space-y-6" noValidate>
         <fieldset className="space-y-2.5">
-          <legend className="mb-2.5 font-semibold">Combien de temps avez-vous ?</legend>
+          <legend className="mb-2.5 font-semibold">Combien de temps avez-vous&nbsp;?</legend>
           <div className="flex flex-wrap gap-2">
             {DUREES.map((d) => (
               <Choix key={d} type="radio" name="duree" value={String(d)} checked={duree === d} onChange={() => setDuree(d)}>
@@ -203,6 +221,7 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             name="precision"
             rows={3}
             maxLength={PRECISION_MAX}
+            autoComplete="off"
             value={precision}
             onChange={(e) => setPrecision(e.target.value)}
             aria-describedby={`${idAide} ${idCompteur}${masques.length ? ` ${idMasque}` : ''}`}
@@ -210,7 +229,7 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             className="block w-full resize-y rounded-sm border border-controle bg-vitrine px-3 py-2.5 text-base leading-normal placeholder:text-brume hover:border-encre disabled:bg-platre disabled:text-brume"
           />
           <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-brume">
-            <p id={idCompteur}>
+            <p id={idCompteur} className="tabular-nums">
               {precision.length} / {PRECISION_MAX} caractères
             </p>
             {masques.length > 0 && (
@@ -227,7 +246,7 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             type="checkbox"
             checked={sansIA}
             onChange={(e) => setSansIA(e.target.checked)}
-            className="mt-0.5 size-5 shrink-0 accent-klein"
+            className="mt-0.5 size-6 shrink-0 accent-klein"
             aria-describedby="sans-ia-aide"
           />
           <div>
@@ -265,7 +284,7 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             ? "Aucun appel à l'IA."
             : "Un appel à l'IA par visite composée, rien n'est enregistré."}{' '}
           <Link href="/copilote" className="lien-discret text-encre">
-            Comment marche notre copilote ?
+            Comment marche notre copilote&nbsp;?
           </Link>
         </p>
       </form>
@@ -293,6 +312,20 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
       )}
 
       {!chargement && parcours && <ResultatVisite ref={refTitreResultat} parcours={parcours} onEffacer={effacer} />}
+
+      {!parcours && efface && (
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t-2 border-trait pt-4 text-[0.9375rem]">
+          <p>Parcours effacé.</p>
+          <button
+            ref={refRetablir}
+            type="button"
+            onClick={retablir}
+            className="inline-flex min-h-10 items-center rounded-sm border border-controle px-4 font-medium hover:border-encre"
+          >
+            Rétablir le parcours
+          </button>
+        </div>
+      )}
     </section>
   )
 }

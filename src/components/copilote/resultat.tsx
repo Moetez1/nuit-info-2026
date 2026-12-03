@@ -48,7 +48,7 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
   function ResultatVisite({ parcours: p, onEffacer }, refTitre) {
     const premiere = p.etapes[0]?.oeuvreId
     return (
-      <section aria-labelledby="titre-visite" className="mt-8 space-y-5 border-t-2 border-encre pt-6">
+      <section aria-labelledby="titre-visite" className="mt-8 space-y-5 border-t-2 border-encre pt-6 break-words">
         <div className="space-y-1">
           <h3 id="titre-visite" ref={refTitre} tabIndex={-1} className="titre-large text-2xl leading-tight outline-none">
             {p.titre}

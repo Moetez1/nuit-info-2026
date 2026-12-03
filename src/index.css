@@ -103,6 +103,15 @@
   summary {
     cursor: pointer;
   }
+  a,
+  button,
+  input,
+  label,
+  summary,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgb(0 47 167 / 0.12);
+  }
   /* One visible focus style everywhere: 3px Klein blue with a white halo for dark backgrounds. */
   :focus-visible {
     outline: 3px solid var(--klein);

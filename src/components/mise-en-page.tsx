@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, useLocation } from 'wouter'
-import { allerA, LienAncre } from '@/lib/navigation'
+import { LienAncre } from '@/components/lien-ancre'
+import { allerA } from '@/lib/navigation'
 
 function Entete() {
   return (
@@ -26,7 +27,7 @@ function Entete() {
             </li>
             <li>
               <Link href="/copilote" className="lien-discret text-encre">
-                Comment marche notre copilote ?
+                Comment marche notre copilote&nbsp;?
               </Link>
             </li>
             <li>
@@ -60,7 +61,7 @@ function Pied() {
           <ul className="space-y-2">
             <li>
               <Link href="/copilote" className="lien-discret text-encre">
-                Comment marche notre copilote ?
+                Comment marche notre copilote&nbsp;?
               </Link>
             </li>
             <li>

@@ -63,10 +63,12 @@ export default function Accueil() {
           {OEUVRES.map((o, i) => (
             <Fragment key={o.id}>
               {estSouvenir(o) && !estSouvenir(OEUVRES[i - 1] ?? o) && (
-                <li className="py-4" aria-label={`Aujourd'hui, ${ANNEE_PRESENT}`}>
+                <li className="py-4">
                   <div className="flex items-center gap-4 text-klein">
                     <span className="h-1 flex-1 bg-klein" aria-hidden="true" />
-                    <p className="font-semibold">Aujourd'hui. Au-delà, des souvenirs du futur.</p>
+                    <p className="text-center font-semibold">
+                      Aujourd'hui, {ANNEE_PRESENT}. Au-delà, des souvenirs du futur.
+                    </p>
                     <span className="h-1 flex-1 bg-klein" aria-hidden="true" />
                   </div>
                 </li>

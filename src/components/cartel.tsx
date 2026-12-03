@@ -1,14 +1,8 @@
 import { Link } from 'wouter'
 import { SALLES_PAR_ID } from '@/data/salles'
 import { estSouvenir, type Oeuvre } from '@/data/types'
+import { statutOeuvre } from '@/lib/libelles'
 import { cn } from '@/lib/utils'
-
-/** Wording shared by every place that states whether an exhibit is fact or fiction. */
-export function statutOeuvre(o: Oeuvre): string {
-  return estSouvenir(o)
-    ? `Souvenir du futur, une fiction. Netteté du souvenir : ${o.nettete ?? 0} %.`
-    : 'Archive vérifiée.'
-}
 
 /** A museum label: year, title, hook, room. Used on the timeline and in rooms. */
 export function Cartel({ oeuvre, afficherSalle = true }: { oeuvre: Oeuvre; afficherSalle?: boolean }) {
@@ -25,7 +19,7 @@ export function Cartel({ oeuvre, afficherSalle = true }: { oeuvre: Oeuvre; affic
         {oeuvre.annee}
       </p>
       <div className="min-w-0 space-y-1.5">
-        <h3 className="text-lg leading-snug font-semibold sm:text-xl" style={{ fontStretch: '105%' }}>
+        <h3 className="text-lg leading-snug font-semibold text-balance sm:text-xl" style={{ fontStretch: '105%' }}>
           <Link href={`/oeuvres/${oeuvre.id}`} className="text-encre underline decoration-trait underline-offset-4 hover:decoration-klein">
             {oeuvre.titre}
           </Link>

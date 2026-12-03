@@ -1,12 +1,12 @@
 import { Accessibility, Baby, Clock, ExternalLink, Hand, Volume2 } from 'lucide-react'
-import { useState, type CSSProperties } from 'react'
-import { Link, useSearch } from 'wouter'
-import { statutOeuvre } from '@/components/cartel'
+import type { CSSProperties } from 'react'
+import { Link, useLocation, useSearch } from 'wouter'
 import { LecteurNotice } from '@/components/lecteur-notice'
 import { OeuvreIcone } from '@/components/oeuvre-icone'
 import { OEUVRES } from '@/data/oeuvres'
 import { SALLES_PAR_ID } from '@/data/salles'
 import { estSouvenir } from '@/data/types'
+import { statutOeuvre } from '@/lib/libelles'
 import { useTitre } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 import { useVisite } from '@/lib/visite'
@@ -56,7 +56,17 @@ export default function PageOeuvre({ id }: { id: string }) {
   const index = OEUVRES.findIndex((o) => o.id === id)
   const oeuvre = OEUVRES[index]
   useTitre(oeuvre?.titre ?? 'Œuvre introuvable')
-  const [vue, setVue] = useState<'notice' | 'facile'>('notice')
+  // The text version lives in the URL (?texte=facile) so it can be shared or bookmarked.
+  const recherche = useSearch()
+  const [, naviguer] = useLocation()
+  const vue: 'notice' | 'facile' = new URLSearchParams(recherche).get('texte') === 'facile' ? 'facile' : 'notice'
+  function setVue(v: 'notice' | 'facile') {
+    const params = new URLSearchParams(recherche)
+    if (v === 'facile') params.set('texte', 'facile')
+    else params.delete('texte')
+    const qs = params.toString()
+    naviguer(`/oeuvres/${id}${qs ? `?${qs}` : ''}`, { replace: true })
+  }
   if (!oeuvre) return <Introuvable />
 
   const souvenir = estSouvenir(oeuvre)
@@ -151,7 +161,7 @@ export default function PageOeuvre({ id }: { id: string }) {
               <p key={para}>{para}</p>
             ))}
           </div>
-          <LecteurNotice texte={`${oeuvre.titre}. ${oeuvre.annee}. ${texte}`} />
+          <LecteurNotice key={texte} texte={`${oeuvre.titre}. ${oeuvre.annee}. ${texte}`} />
         </section>
 
         <aside aria-label="Informations pratiques" className="space-y-6 lg:col-span-5">

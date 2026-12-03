@@ -9,9 +9,10 @@ const PageSalle = lazy(() => import('@/pages/salle'))
 const PageOeuvre = lazy(() => import('@/pages/oeuvre'))
 const PageCopilote = lazy(() => import('@/pages/copilote'))
 
+/** Full-height placeholder: the footer stays below the fold, so nothing jumps when the page arrives (CLS). */
 function Chargement() {
   return (
-    <div className="contenu pt-16" role="status">
+    <div className="contenu min-h-[100svh] pt-16" role="status">
       <p className="text-brume">Chargement…</p>
     </div>
   )

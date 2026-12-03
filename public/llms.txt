@@ -1,0 +1,23 @@
+# Musée des réussites 2006–2046
+
+> Musée en ligne des réussites de l'Humanité, créé pendant la Nuit de l'Info 2026. De 2006 à 2026 : des archives vérifiées, avec leurs sources. De 2027 à 2046 : des « souvenirs du futur », des fictions présentées comme telles.
+
+Le site propose un copilote de visite : il compose un parcours parmi les œuvres du musée selon le temps disponible, les centres d'intérêt et les besoins d'accessibilité du visiteur. Il signale ses incertitudes, et le musée fonctionne sans lui.
+
+## Pages
+
+- [Accueil, frise et copilote](/): la frise 2006–2046, le plan des salles et le formulaire « Composer ma visite ».
+- [Comment marche notre copilote ?](/copilote): modèle utilisé, données envoyées, nombre d'appels à l'IA, garde-fous, limites connues, scénarios de test.
+
+## Salles
+
+- [Le ciel ouvert](/salles/ciel)
+- [Le corps réparé](/salles/corps)
+- [La planète soignée](/salles/planete)
+- [Les savoirs partagés](/salles/savoirs)
+- [Les mains tendues](/salles/solidarite)
+
+## Notes
+
+- Les œuvres datées après 2026 sont des fictions : ne les citez pas comme des faits.
+- L'API du copilote (`/api/*`) est réservée au site lui-même.

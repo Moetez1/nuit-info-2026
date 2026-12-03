@@ -20,7 +20,7 @@ function Section({ id, titre, children }: { id: string; titre: string; children:
 }
 
 export default function PageCopilote() {
-  useTitre('Comment marche notre copilote ?')
+  useTitre('Comment marche notre copilote ?')
   const [sante, setSante] = useState<EtatSante | null>(null)
   const [charge, setCharge] = useState(false)
 
@@ -40,7 +40,7 @@ export default function PageCopilote() {
     <div className="contenu pt-10 sm:pt-14">
       <header className="max-w-3xl space-y-4">
         <h1 id="titre-page" tabIndex={-1} className="titre-large text-[2.5rem] leading-tight outline-none sm:text-[3.25rem]">
-          Comment marche notre copilote ?
+          Comment marche notre copilote&nbsp;?
         </h1>
         <p className="text-xl">
           Il fait une seule chose : composer une visite du musée qui tient dans votre temps et respecte vos besoins. Ce
@@ -99,7 +99,7 @@ export default function PageCopilote() {
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
             <dt className="text-brume">Modèle</dt>
             <dd>
-              {nomModele(modele)} d'Anthropic (<code className="text-[0.9375rem]">{modele}</code>)
+              {nomModele(modele)} d'Anthropic (<code translate="no" className="text-[0.9375rem]">{modele}</code>)
             </dd>
             <dt className="text-brume">Réglage</dt>
             <dd>Effort « {sante?.effort ?? 'low'} » : le plus sobre qui donne de bons parcours.</dd>

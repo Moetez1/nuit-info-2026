@@ -69,6 +69,7 @@ export function masquerDonneesPerso(brut: string): TexteMasque {
 export function nettoyerPrecision(brut: string, max: number): string {
   return brut
     .replace(/[<>]/g, ' ')
+    // eslint-disable-next-line no-control-regex -- removing control characters is the point
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
