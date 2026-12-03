@@ -1,22 +1,36 @@
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Toaster } from '@/components/ui/sonner'
-import { toast } from 'sonner'
+import { lazy, Suspense } from 'react'
+import { Route, Switch, useLocation } from 'wouter'
+import { MiseEnPage } from '@/components/mise-en-page'
+import Accueil from '@/pages/accueil'
+import Introuvable from '@/pages/introuvable'
 
-// Placeholder: replaced as soon as the subject is revealed (16:39).
-export default function App() {
+// Secondary pages are split out of the first download.
+const PageSalle = lazy(() => import('@/pages/salle'))
+const PageOeuvre = lazy(() => import('@/pages/oeuvre'))
+const PageCopilote = lazy(() => import('@/pages/copilote'))
+
+function Chargement() {
   return (
-    <main className="min-h-svh grid place-items-center p-6">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Nuit de l'Info 2026</CardTitle>
-          <CardDescription>Stack prête : Vite, React, Tailwind v4, shadcn/ui.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button onClick={() => toast.success('Tout fonctionne.')}>Tester</Button>
-        </CardContent>
-      </Card>
-      <Toaster />
-    </main>
+    <div className="contenu pt-16" role="status">
+      <p className="text-brume">Chargement…</p>
+    </div>
+  )
+}
+
+export default function App() {
+  const [location] = useLocation()
+  return (
+    <MiseEnPage>
+      <Suspense fallback={<Chargement />}>
+        {/* Keyed by path: each page gets a fresh title element and fresh state. */}
+        <Switch key={location}>
+          <Route path="/" component={Accueil} />
+          <Route path="/salles/:id">{(p) => <PageSalle id={p.id} />}</Route>
+          <Route path="/oeuvres/:id">{(p) => <PageOeuvre id={p.id} />}</Route>
+          <Route path="/copilote" component={PageCopilote} />
+          <Route component={Introuvable} />
+        </Switch>
+      </Suspense>
+    </MiseEnPage>
   )
 }
