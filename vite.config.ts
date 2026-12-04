@@ -69,6 +69,9 @@ export default defineConfig(({ mode }) => {
     preview: {
       headers: entetesProduction(),
     },
+    build: {
+      chunkSizeWarningLimit: 600,
+    },
     test:
       mode === 'eval'
         ? { include: ['eval/**/*.eval.ts'], environment: 'node', testTimeout: 60_000, fileParallelism: false }
