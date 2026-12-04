@@ -69,9 +69,9 @@ export default defineConfig(({ mode }) => {
     preview: {
       headers: entetesProduction(),
     },
-    test: {
-      include: ['tests/**/*.test.ts'],
-      environment: 'node',
-    },
+    test:
+      mode === 'eval'
+        ? { include: ['eval/**/*.eval.ts'], environment: 'node', testTimeout: 60_000, fileParallelism: false }
+        : { include: ['tests/**/*.test.ts'], environment: 'node' },
   }
 })

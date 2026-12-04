@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { OEUVRES } from '../src/data/oeuvres'
 import { SALLES_PAR_ID } from '../src/data/salles'
 import { estSouvenir, ICONES } from '../src/data/types'
-import { appliquerGardeFous, type SortieBrute } from '../src/lib/parcours/garde-fous'
+import { appliquerGardeFous, nettoyerTexteIA, type SortieBrute } from '../src/lib/parcours/garde-fous'
 import { composerSansIA } from '../src/lib/parcours/sans-ia'
 import { BESOINS, DUREES, type DemandeVisite } from '../src/lib/parcours/types'
 
@@ -176,5 +176,12 @@ describe('appliquerGardeFous (checks on AI answers)', () => {
     expect(r.etapes[0].pourquoi.length).toBeLessThanOrEqual(240)
     expect(r.incertitudes.length).toBeLessThanOrEqual(5)
     expect(r.horsCollection.length).toBeLessThanOrEqual(3)
+  })
+})
+
+describe('nettoyerTexteIA (typographie)', () => {
+  it('remplace les signes interdits par des signes simples', () => {
+    const brut = '\u00AB Le ciel \u00BB \u2014 une salle \u2019ouverte\u2026 de 2006\u20132046 \u201Cvrai\u201D'
+    expect(nettoyerTexteIA(brut)).toBe(`"Le ciel", une salle 'ouverte. de 2006-2046 "vrai"`)
   })
 })

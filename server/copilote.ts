@@ -8,7 +8,11 @@ import type { SortieBrute } from '../src/lib/parcours/garde-fous'
 import { construireMessage, construireSchema, construireSysteme, lireSortie } from '../src/lib/parcours/prompt'
 import type { DemandeVisite, RaisonSansIA } from '../src/lib/parcours/types'
 
-export const MODELE = process.env.GEMINI_MODELE || 'gemini-3.5-flash-lite'
+export const MODELE = process.env.GEMINI_MODELE?.trim() || 'gemini-3.5-flash-lite'
+
+function cle(): string {
+  return (process.env.GEMINI_API_KEY ?? '').trim()
+}
 export const DELAI_MS = Number(process.env.COPILOTE_DELAI_MS || 20_000)
 export const MAX_JETONS_SORTIE = 1500
 
@@ -31,12 +35,12 @@ export class EchecCopilote extends Error {
 
 let client: GoogleGenAI | null = null
 function obtenirClient(): GoogleGenAI {
-  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  client ??= new GoogleGenAI({ apiKey: cle() })
   return client
 }
 
 export function cleConfiguree(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY)
+  return cle().length > 0
 }
 
 export async function appelerGemini(d: DemandeVisite, precisionMasquee: string): Promise<ReponseModele> {

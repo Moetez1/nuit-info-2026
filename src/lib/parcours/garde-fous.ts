@@ -32,20 +32,32 @@ export const TOLERANCE_DUREE = 1.1
 
 function couper(texte: string, max: number): string {
   const t = texte.replace(/\s+/g, ' ').trim()
-  return t.length <= max ? t : t.slice(0, max - 1).trimEnd() + '…'
+  if (t.length <= max) return t
+  const debut = t.slice(0, max - 1)
+  const espace = debut.lastIndexOf(' ')
+  const coupe = espace > max * 0.6 ? debut.slice(0, espace) : debut
+  return coupe.replace(/[\s,;:.!?-]+$/u, '') + '.'
 }
 
 export function nettoyerTexteIA(texte: string): string {
   return texte
     .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
     .replace(/<\/?[a-z_]+>/gi, '')
+    .replace(/\u00AB\s*/g, '"')
+    .replace(/\s*\u00BB/g, '"')
+    .replace(/[\u201C\u201D\u201E]/g, '"')
+    .replace(/[\u2018\u2019\u201A]/g, "'")
+    .replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, '$1-$2')
+    .replace(/\s*[\u2013\u2014]\s*/g, ', ')
+    .replace(/\u2026/g, '.')
     .replace(/\s+/g, ' ')
+    .replace(/^[,\s]+/, '')
     .trim()
 }
 
 export function premierePhrase(texte: string): string {
   const t = nettoyerTexteIA(texte)
-  const m = t.match(/^.+?[.!?…](?=\s|$)/u)
+  const m = t.match(/^.+?[.!?\u2026](?=\s|$)/u)
   return m ? m[0] : t
 }
 

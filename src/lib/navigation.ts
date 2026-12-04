@@ -4,7 +4,7 @@
  */
 import { useEffect } from 'react'
 
-const NOM_SITE = 'Musée des réussites 2006–2046'
+const NOM_SITE = 'Musée des réussites 2006-2046'
 
 export function useTitre(titre: string | null): void {
   useEffect(() => {

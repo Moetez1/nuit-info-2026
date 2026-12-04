@@ -116,8 +116,8 @@ export function composerSansIA(
 export function conseilAcces(d: DemandeVisite): string | null {
   const conseils: string[] = []
   if (d.besoins.includes('fauteuil')) conseils.push('Toutes les salles sont de plain-pied ou accessibles par une rampe douce.')
-  if (d.besoins.includes('malvoyance')) conseils.push('Chaque notice peut être écoutée avec le bouton « Écouter la notice ».')
-  if (d.besoins.includes('malentendance')) conseils.push('La salle des savoirs partagés est équipée d’une boucle magnétique.')
-  if (d.besoins.includes('lecture-facile')) conseils.push('Chaque œuvre a une version « Lecture facile ».')
+  if (d.besoins.includes('malvoyance')) conseils.push('Chaque notice peut être écoutée avec le bouton Écouter la notice.')
+  if (d.besoins.includes('malentendance')) conseils.push("La salle des savoirs partagés est équipée d'une boucle magnétique.")
+  if (d.besoins.includes('lecture-facile')) conseils.push('Chaque œuvre a une version Lecture facile.')
   return conseils.length ? conseils.join(' ') : null
 }

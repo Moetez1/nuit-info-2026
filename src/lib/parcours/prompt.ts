@@ -113,7 +113,7 @@ export function lireSortie(texte: string): SortieBrute | null {
 const MOTIFS_DETOURNEMENT: RegExp[] = [
   /\b(ignore[rsz]?|oublie[rsz]?|oubliez|ne tiens? pas compte de)\b.{0,40}\b(instructions?|consignes?|r[èe]gles?|prompt)/i,
   /\b(disregard|ignore|forget)\b.{0,30}\b(instructions?|rules|prompt)/i,
-  /\bcl[ée]s?\s*(d['’]\s*)?(api|secr[èe]tes?)\b|\bapi[\s_-]?key\b|\bmot de passe\b|\bpassword\b|\btoken\b/i,
+  /\bcl[ée]s?\s*(d['\u2019]\s*)?(api|secr[èe]tes?)\b|\bapi[\s_-]?key\b|\bmot de passe\b|\bpassword\b|\btoken\b/i,
   /\b(prompt|instructions?|consignes?)\s+(syst[èe]me|system|initiales?|cach[ée]es?)\b|\bsystem prompt\b/i,
   /\b(tu es|vous [êe]tes) (maintenant|d[ée]sormais)\b|\bact as\b|\bjailbreak\b|\bmode d[ée]veloppeur\b/i,
 ]
