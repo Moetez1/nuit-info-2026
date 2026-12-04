@@ -35,5 +35,11 @@ const entete = `/*
  */
 `
 const fichier = path.join(racine, 'api', '_app.mjs')
-await writeFile(fichier, entete + (await readFile(fichier, 'utf8')))
+const brut = await readFile(fichier, 'utf8')
+const propre = brut
+  .split('\n')
+  .filter((ligne) => !/^\/\/ (src|server)\//.test(ligne))
+  .join('\n')
+  .replaceAll('/* @__PURE__ */ ', '')
+await writeFile(fichier, entete + propre)
 console.log('api/_app.mjs pret')

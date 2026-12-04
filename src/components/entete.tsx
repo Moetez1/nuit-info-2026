@@ -73,9 +73,9 @@ function PlanDialogue() {
       <dialog ref={dialogue} aria-labelledby="titre-plan-musee" className="plan-dialogue">
         <div className="contenu flex min-h-full flex-col py-6 sm:py-8">
           <div className="flex items-center justify-between gap-4">
-            <p id="titre-plan-musee" className="text-sm tracking-[0.2em] text-texte-2 uppercase">
+            <h2 id="titre-plan-musee" className="text-lg font-semibold">
               Plan du musée
-            </p>
+            </h2>
             <button type="button" onClick={fermer} className="bouton bouton-ligne min-h-10 px-4">
               Fermer
             </button>
@@ -92,9 +92,11 @@ function PlanDialogue() {
                       <Link
                         href={`/salles/${salle.id}`}
                         onClick={fermer}
-                        className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-5 text-texte no-underline sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:py-6"
+                        className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-5 text-texte no-underline sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:py-6"
                       >
-                        <span className="text-sm text-texte-2 tabular-nums">0{salle.ordre}</span>
+                        <span className="chiffres text-[1.75rem] sm:text-[2.6rem]" style={{ color: palette.principale }}>
+                          {salle.ordre}
+                        </span>
                         <span className="nom-salle titre-large text-[1.75rem] leading-none sm:text-[2.6rem]">{salle.nom}</span>
                         <span aria-hidden="true" className="col-start-2 flex gap-1.5 sm:col-start-3">
                           {oeuvres.map((o) => (
@@ -131,8 +133,7 @@ function PlanDialogue() {
                   </Link>
                 </li>
               </ul>
-              <div className="space-y-3 border-t border-ligne pt-6 text-sm text-texte-2">
-                <p>Les œuvres après {ANNEE_PRESENT} sont des souvenirs du futur, des fictions.</p>
+              <div className="border-t border-ligne pt-6">
                 <BoutonMouvement />
               </div>
             </div>

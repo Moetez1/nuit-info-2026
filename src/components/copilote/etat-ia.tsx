@@ -5,7 +5,6 @@
 import { LoaderCircle } from 'lucide-react'
 import { EXPLICATIONS_SANS_IA, type EtatSante } from '@/lib/parcours/types'
 import { cn } from '@/lib/utils'
-import { nomModele } from './format'
 
 export function EtatIA({ etat, charge }: { etat: EtatSante | null; charge: boolean }) {
   if (!charge) {
@@ -22,7 +21,7 @@ export function EtatIA({ etat, charge }: { etat: EtatSante | null; charge: boole
       <span aria-hidden="true" className={cn('mt-1.5 size-2 shrink-0 rounded-full', dispo ? 'bg-succes' : 'bg-incertain')} />
       <span>
         {dispo
-          ? `Copilote IA en ligne en ce moment. Modèle ${nomModele(etat?.modele)}.`
+          ? 'Le copilote est en ligne.'
           : `En ce moment, les règles du musée composent la visite. ${etat?.raison ? EXPLICATIONS_SANS_IA[etat.raison] : "Le copilote IA n'est pas joignable."}`}
       </span>
     </p>

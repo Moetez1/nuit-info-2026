@@ -19,35 +19,53 @@ interface ProprietesChoix {
 }
 
 export function Choix({ type, name, value, checked, onChange, children, icone: Icone, detail, grand }: ProprietesChoix) {
+  const Marque = checked ? Check : Icone
   return (
-    <label className={cn('relative flex', grand && 'flex-1 basis-[30%]')}>
+    <label className={cn('relative flex', grand && 'min-w-[8.5rem] flex-1')}>
       <input
         type={type}
         name={name}
         value={value}
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-lg opacity-0"
+        className={cn(
+          'peer absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0',
+          grand ? 'rounded-lg' : 'rounded-full',
+        )}
       />
       <span
         className={cn(
-          'pointer-events-none flex w-full items-center gap-2.5 rounded-lg border text-left transition-colors',
-          'border-ligne bg-surface text-texte peer-hover:border-controle',
+          'pointer-events-none flex w-full items-center border text-left transition-colors',
+          'border-ligne text-texte peer-hover:border-controle',
           'peer-checked:border-accent peer-checked:bg-accent/12',
           'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent',
-          grand ? 'min-h-20 flex-col items-start justify-center gap-1 px-4 py-3' : 'min-h-11 px-3.5 py-2',
+          grand
+            ? 'min-h-14 rounded-lg bg-surface px-4 py-2.5 sm:min-h-[4.25rem]'
+            : 'min-h-11 gap-2 rounded-full px-3.5 py-2',
         )}
       >
-        <span className="flex w-full items-center gap-2.5">
-          {Icone && <Icone aria-hidden="true" className={cn('size-[18px] shrink-0', checked ? 'text-accent' : 'text-texte-2')} />}
-          <span className={cn('leading-tight', grand ? 'text-lg font-semibold' : 'text-[0.9375rem]')}>{children}</span>
-          <Check
-            aria-hidden="true"
-            strokeWidth={2.75}
-            className={cn('ml-auto size-4 shrink-0 text-accent', checked ? 'opacity-100' : 'opacity-0')}
-          />
-        </span>
-        {detail && <span className="text-sm text-texte-2">{detail}</span>}
+        {grand ? (
+          <span className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-x-3 sm:grid-cols-[1fr_auto] sm:gap-y-0.5">
+            <span className="text-lg leading-tight font-semibold">{children}</span>
+            {detail && <span className="text-right text-sm text-texte-2 sm:order-last sm:col-span-2 sm:text-left">{detail}</span>}
+            <Check
+              aria-hidden="true"
+              strokeWidth={2.75}
+              className={cn('size-4 shrink-0 text-accent', checked ? 'opacity-100' : 'opacity-0')}
+            />
+          </span>
+        ) : (
+          <>
+            {Marque && (
+              <Marque
+                aria-hidden="true"
+                strokeWidth={checked ? 2.75 : 2}
+                className={cn('size-4 shrink-0', checked ? 'text-accent' : 'text-texte-2')}
+              />
+            )}
+            <span className="text-[0.9375rem] leading-tight">{children}</span>
+          </>
+        )}
       </span>
     </label>
   )

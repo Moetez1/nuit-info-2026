@@ -17,6 +17,7 @@ import {
   type Confiance,
   type ParcoursResultat,
 } from '@/lib/parcours/types'
+import { signalerHorsSujet } from '@/lib/libelles'
 import { cn } from '@/lib/utils'
 import { formaterNombre, nomModele, pluriel } from './format'
 
@@ -24,10 +25,10 @@ const PAR_ID = new Map(OEUVRES.map((o) => [o.id, o]))
 
 const NIVEAUX: Record<Confiance, number> = { faible: 1, moyenne: 2, elevee: 3 }
 
-const SENS_CONFIANCE: Record<Confiance, string> = {
-  elevee: 'La collection répond bien à votre demande.',
+const SENS_CONFIANCE: Record<Confiance, string | null> = {
+  elevee: null,
   moyenne: 'Une partie de votre demande est mal couverte.',
-  faible: 'Demande floue ou peu couverte. Prenez ce parcours comme une idée.',
+  faible: 'Demande floue. Prenez ce parcours comme une idée.',
 }
 
 function Jauge({ confiance }: { confiance: Confiance }) {
@@ -40,8 +41,8 @@ function Jauge({ confiance }: { confiance: Confiance }) {
         ))}
       </span>
       <p className="text-sm">
-        <span className="font-semibold">Confiance {LIBELLES_CONFIANCE[confiance]}.</span>{' '}
-        <span className="text-texte-2">{SENS_CONFIANCE[confiance]}</span>
+        <span className="font-semibold">Confiance {LIBELLES_CONFIANCE[confiance]}.</span>
+        {SENS_CONFIANCE[confiance] && <span className="text-texte-2"> {SENS_CONFIANCE[confiance]}</span>}
       </p>
     </div>
   )
@@ -50,14 +51,15 @@ function Jauge({ confiance }: { confiance: Confiance }) {
 export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: ParcoursResultat; onEffacer: () => void }>(
   function ResultatVisite({ parcours: p, onEffacer }, refTitre) {
     const premiere = p.etapes[0]?.oeuvreId
+    const horsSujet = signalerHorsSujet(p)
     return (
-      <section aria-labelledby="titre-visite" className="apparaitre space-y-5 break-words p-5">
+      <section aria-labelledby="titre-visite" className="apparaitre space-y-6 break-words p-5">
         <div>
           <h3 id="titre-visite" ref={refTitre} tabIndex={-1} className="titre-large text-2xl leading-tight">
             {p.titre}
           </h3>
           <p className="mt-1 text-sm text-texte-2 tabular-nums">
-            {pluriel(p.etapes.length, 'étape')}, {p.dureeTotale} min sur {LIBELLES_DUREES[p.dureeDemandee]}.
+            {pluriel(p.etapes.length, 'étape')}, {p.dureeTotale} min sur {LIBELLES_DUREES[p.dureeDemandee]}
           </p>
         </div>
 
@@ -66,11 +68,11 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
         ) : (
           <p className="flex items-center gap-3 text-sm text-texte-2">
             <span aria-hidden="true" className="size-3 shrink-0 rounded-full border border-dashed border-texte-2" />
-            Composé par les règles du musée, sans IA.
+            Composé sans IA.
           </p>
         )}
 
-        <ol className="relative space-y-4 before:absolute before:top-2 before:bottom-2 before:left-[0.95rem] before:w-px before:bg-ligne">
+        <ol className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:left-[0.95rem] before:w-px before:bg-ligne">
           {p.etapes.map((e, i) => {
             const o = PAR_ID.get(e.oeuvreId)
             if (!o) return null
@@ -87,14 +89,14 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
                   {i + 1}
                 </span>
                 <div className="min-w-0">
-                  <Link href={`/oeuvres/${o.id}?visite=1`} className="lien font-semibold">
+                  <Link href={`/oeuvres/${o.id}?visite=1`} className="lien leading-snug font-semibold">
                     {o.titre}
                   </Link>
-                  <p className="text-xs text-texte-2">
-                    {o.annee}, {SALLES_PAR_ID[o.salle].nom}, {e.minutes} min.{' '}
-                    {souvenir ? <span className="text-accent">Souvenir du futur.</span> : 'Fait vérifié.'}
+                  <p className="mt-0.5 text-sm text-texte-2">
+                    <span className="tabular-nums">{o.annee}</span>, {SALLES_PAR_ID[o.salle].nom}, {e.minutes} min
+                    {souvenir && <span className="text-accent">, souvenir du futur</span>}
                   </p>
-                  <p className="mt-1 text-[0.9375rem]">{e.pourquoi}</p>
+                  {e.pourquoi && <p className="mt-1.5 text-sm leading-relaxed text-texte-2">{e.pourquoi}</p>}
                 </div>
               </li>
             )
@@ -103,13 +105,13 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
 
         {p.conseil && <p className="rounded-md bg-surface-2 p-3 text-sm">{p.conseil}</p>}
 
-        {(p.incertitudes.length > 0 || p.horsSujet) && (
+        {(p.incertitudes.length > 0 || horsSujet) && (
           <div className="rounded-md border border-incertain/40 p-3">
             <h4 className="text-sm font-semibold text-incertain">
               {p.mode === 'ia' ? "Ce dont le copilote n'est pas sûr" : 'À savoir'}
             </h4>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-              {p.horsSujet && <li>Une partie de votre demande ne parlait pas de la visite. Le copilote ne l'a pas suivie.</li>}
+              {horsSujet && <li>Une partie de votre demande ne parlait pas de la visite. Le copilote ne l'a pas suivie.</li>}
               {p.incertitudes.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -119,30 +121,30 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
 
         {p.horsCollection.length > 0 && (
           <div className="rounded-md border border-ligne p-3">
-            <h4 className="text-sm font-semibold">
-              Absent du musée
-            </h4>
+            <h4 className="text-sm font-semibold">Absent du musée</h4>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               {p.horsCollection.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-texte-2">Le copilote ne l'a pas inventé.</p>
+            <p className="mt-2 text-xs text-texte-2">Le copilote n'a rien inventé à la place.</p>
           </div>
         )}
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="grid gap-2.5">
           {premiere && (
-            <Link href={`/oeuvres/${premiere}?visite=1`} className="bouton bouton-accent no-underline">
+            <Link href={`/oeuvres/${premiere}?visite=1`} className="bouton bouton-accent w-full justify-center no-underline">
               Commencer la visite
             </Link>
           )}
-          <button type="button" onClick={lancerVisite3D} className="bouton bouton-ligne">
-            Voir dans le couloir
-          </button>
-          <button type="button" onClick={onEffacer} className="bouton text-texte-2 hover:text-texte">
-            Effacer
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button type="button" onClick={lancerVisite3D} className="bouton bouton-ligne flex-1 justify-center">
+              Voir dans le couloir
+            </button>
+            <button type="button" onClick={onEffacer} className="bouton text-texte-2 hover:text-texte">
+              Effacer
+            </button>
+          </div>
         </div>
 
         <details className="rounded-md border border-ligne text-sm">
@@ -150,14 +152,14 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
           <div className="space-y-3 border-t border-ligne px-3 py-3">
             <p>
               {p.mode === 'sans-ia'
-                ? `${p.raisonSansIA ? EXPLICATIONS_SANS_IA[p.raisonSansIA] : ''} Les règles du musée ont choisi d'après vos cases. Aucun appel à l'IA.`
+                ? `${p.raisonSansIA ? `${EXPLICATIONS_SANS_IA[p.raisonSansIA]} ` : ''}Œuvres choisies d'après vos cases, sans appel à l'IA.`
                 : p.depuisCache
-                  ? "Même demande que tout à l'heure. Réponse reprise, sans nouvel appel à l'IA."
-                  : `${nomModele(p.modele)}, 1 appel, ${(p.dureeMs / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s. Puis vérifié par les règles du musée.`}
+                  ? "Même demande que tout à l'heure : réponse reprise, sans nouvel appel."
+                  : `Composé par ${nomModele(p.modele)} en un seul appel de ${(p.dureeMs / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })}\u00a0s, puis vérifié par les règles du musée.`}
             </p>
             {p.donneesEnvoyees && (
               <>
-                <p className="font-medium">Ce qui a été envoyé à l'IA :</p>
+                <p className="font-medium">Envoyé à Gemini, mot pour mot :</p>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
                   <dt className="text-texte-2">Durée</dt>
                   <dd>{LIBELLES_DUREES[p.donneesEnvoyees.duree]}</dd>
@@ -175,18 +177,15 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
                   )}
                   {p.jetons && (
                     <>
-                      <dt className="text-texte-2">Jetons</dt>
+                      <dt className="text-texte-2">Coût</dt>
                       <dd>
-                        {formaterNombre(p.jetons.entree)} lus, {formaterNombre(p.jetons.sortie)} écrits
+                        {formaterNombre(p.jetons.entree)} jetons lus, {formaterNombre(p.jetons.sortie)} écrits
                       </dd>
                     </>
                   )}
                 </dl>
               </>
             )}
-            <Link href="/copilote" className="lien inline-block">
-              Comment marche notre copilote ?
-            </Link>
           </div>
         </details>
       </section>

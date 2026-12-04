@@ -128,14 +128,20 @@ export function appliquerGardeFous(
     const sansAudio = etapes.filter((e) => !parId.get(e.oeuvreId)!.audioDescription).length
     if (sansAudio > 0) {
       incertitudes.push(
-        `${sansAudio} étape(s) n'ont pas d'audio-description : la notice peut être lue à voix haute par votre appareil.`,
+        sansAudio > 1
+          ? `${sansAudio} étapes sans audio-description. Votre appareil peut lire la notice à voix haute.`
+          : '1 étape sans audio-description. Votre appareil peut lire la notice à voix haute.',
       )
     }
   }
   if (demande.besoins.includes('enfants')) {
     const pasEnfants = etapes.filter((e) => !parId.get(e.oeuvreId)!.enfants).length
     if (pasEnfants > 0) {
-      incertitudes.push(`${pasEnfants} étape(s) ne sont pas signalées comme adaptées aux enfants.`)
+      incertitudes.push(
+        pasEnfants > 1
+          ? `${pasEnfants} étapes ne sont pas prévues pour les enfants.`
+          : "1 étape n'est pas prévue pour les enfants.",
+      )
     }
   }
 

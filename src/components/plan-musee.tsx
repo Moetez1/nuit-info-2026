@@ -11,32 +11,38 @@ import { PALETTES_SALLES } from '@/lib/palettes'
 
 export function PlanMusee() {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-lg border border-ligne bg-ligne sm:grid-cols-5">
+    <ol className="mt-16 grid gap-y-14 sm:mt-20 sm:grid-cols-3 sm:gap-x-10 sm:gap-y-20 lg:grid-cols-5 lg:gap-x-8">
       {SALLES.map((salle) => {
         const oeuvres = OEUVRES.filter((o) => o.salle === salle.id).sort((a, b) => a.annee - b.annee)
         const palette = PALETTES_SALLES[salle.id]
         return (
-          <li key={salle.id} className="group relative flex flex-col gap-3 bg-surface p-6 transition-colors hover:bg-surface-2 focus-within:bg-surface-2 sm:min-h-[22rem]">
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: palette.principale }} />
-            <span className="text-sm text-texte-2">Salle {salle.ordre}</span>
-            <h3 className="text-xl leading-tight font-bold" style={{ fontStretch: '110%' }}>
-              <Link
-                href={`/salles/${salle.id}`}
-                className="text-texte no-underline after:absolute after:inset-0 after:content-[''] group-hover:text-[var(--teinte)]"
-                style={{ ['--teinte' as string]: palette.texte }}
-              >
-                {salle.nom}
-              </Link>
-            </h3>
-            <p className="text-[0.9375rem] leading-relaxed text-texte-2">{salle.description}</p>
-            <div aria-hidden="true" className="mt-auto flex flex-wrap gap-1.5 pt-4">
-              {oeuvres.map((o) => (
-                <Embleme key={o.id} id={o.id} taille={34} className={estSouvenir(o) ? 'opacity-80' : ''} />
-              ))}
+          <li
+            key={salle.id}
+            className="group relative grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-5 sm:flex sm:flex-col"
+            style={{ ['--teinte' as string]: palette.texte }}
+          >
+            <span aria-hidden="true" className="chiffres text-[3.5rem] sm:text-[5.5rem]" style={{ color: palette.principale }}>
+              {salle.ordre}
+            </span>
+            <div className="sm:mt-7 sm:flex sm:flex-1 sm:flex-col">
+              <h3 className="text-xl leading-tight font-bold" style={{ fontStretch: '110%' }}>
+                <Link
+                  href={`/salles/${salle.id}`}
+                  className="text-texte no-underline transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-[var(--teinte)] focus-visible:text-[var(--teinte)]"
+                >
+                  {salle.nom}
+                </Link>
+              </h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-texte-2">{salle.description}</p>
+              <div aria-hidden="true" className="mt-6 flex flex-wrap gap-1 sm:mt-auto sm:pt-6">
+                {oeuvres.map((o) => (
+                  <Embleme key={o.id} id={o.id} taille={30} className={estSouvenir(o) ? 'opacity-80' : ''} />
+                ))}
+              </div>
+              <p className="mt-4 text-sm text-texte-2">
+                {oeuvres.length} œuvres, de {oeuvres[0].annee} à {oeuvres[oeuvres.length - 1].annee}
+              </p>
             </div>
-            <p className="text-sm text-texte-2">
-              {oeuvres.length} œuvres, de {oeuvres[0].annee} à {oeuvres[oeuvres.length - 1].annee}
-            </p>
           </li>
         )
       })}

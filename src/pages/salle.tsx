@@ -2,9 +2,9 @@
  * Musée des réussites 2006-2046
  * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
  */
+import { Accessibility } from 'lucide-react'
 import { Link } from 'wouter'
-import { CarteOeuvre } from '@/components/carte-oeuvre'
-import { Embleme } from '@/components/embleme/embleme'
+import { ListeOeuvres } from '@/components/carte-oeuvre'
 import { OEUVRES } from '@/data/oeuvres'
 import { SALLES, SALLES_PAR_ID } from '@/data/salles'
 import type { SalleId } from '@/data/types'
@@ -24,34 +24,21 @@ export default function PageSalle({ id }: { id: string }) {
 
   return (
     <div className="contenu pt-28 sm:pt-36">
-      <nav aria-label="Fil d'Ariane" className="text-sm text-texte-2">
-        <ol className="flex flex-wrap gap-2">
-          <li>
-            <Link href="/" className="lien text-texte-2">
-              Accueil
-            </Link>
-            <span aria-hidden="true"> / </span>
-          </li>
-          <li aria-current="page">{salle.nom}</li>
-        </ol>
-      </nav>
-
-      <header className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+        <p className="chiffres text-[clamp(5.5rem,16vw,10rem)] lg:order-last lg:text-[16rem] lg:leading-[0.74]" style={{ color: palette.principale }}>
+          <span className="sr-only">Salle </span>
+          {salle.ordre}
+          <span className="sr-only"> sur {SALLES.length}</span>
+        </p>
         <div className="max-w-3xl">
-          <p className="flex items-center gap-4 text-sm tracking-[0.2em] text-texte-2 uppercase">
-            <span aria-hidden="true" className="h-[3px] w-10" style={{ background: palette.principale }} />
-            Salle {salle.ordre} sur {SALLES.length}
-          </p>
-          <h1 id="titre-page" tabIndex={-1} className="titre-large mt-6 text-[2.75rem] leading-[0.95] outline-none sm:text-[5rem]">
+          <h1 id="titre-page" tabIndex={-1} className="titre-large text-[2.75rem] leading-[0.95] outline-none sm:text-[5rem]">
             {salle.nom}
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-texte-2">{salle.description}</p>
-          <p className="mt-4 text-[0.9375rem] text-texte-2">Accès : {salle.acces}</p>
-        </div>
-        <div aria-hidden="true" className="flex gap-2">
-          {oeuvres.map((o) => (
-            <Embleme key={o.id} id={o.id} taille={44} anime />
-          ))}
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-texte-2 sm:text-xl">{salle.description}</p>
+          <p className="mt-5 flex items-start gap-2.5 text-[0.9375rem] text-texte-2">
+            <Accessibility aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+            {salle.acces}
+          </p>
         </div>
       </header>
 
@@ -59,13 +46,7 @@ export default function PageSalle({ id }: { id: string }) {
         <h2 id="titre-oeuvres-salle" className="border-t border-ligne pt-6 text-sm text-texte-2">
           {oeuvres.length} œuvres, de {oeuvres[0]?.annee} à {oeuvres[oeuvres.length - 1]?.annee}
         </h2>
-        <ol className="mt-12 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
-          {oeuvres.map((o) => (
-            <li key={o.id}>
-              <CarteOeuvre oeuvre={o} afficherSalle={false} />
-            </li>
-          ))}
-        </ol>
+        <ListeOeuvres oeuvres={oeuvres} afficherSalle={false} className="mt-12 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3" />
       </section>
 
       <nav aria-label="Salles voisines" className="mt-40 grid gap-px border-y border-ligne sm:grid-cols-2">

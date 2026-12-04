@@ -7,7 +7,6 @@ import { useEffect, type CSSProperties } from 'react'
 import { Link, useLocation, useSearch } from 'wouter'
 import { LecteurNotice } from '@/components/lecteur-notice'
 import { BoutonMouvement } from '@/components/embleme/bouton-mouvement'
-import { Embleme } from '@/components/embleme/embleme'
 import { PhotoOeuvre } from '@/components/photo-oeuvre'
 import { PHOTOS } from '@/data/photos'
 import { OEUVRES } from '@/data/oeuvres'
@@ -107,21 +106,11 @@ export default function PageOeuvre({ id }: { id: string }) {
                 <Link href={`/salles/${salle.id}`} className="lien text-texte-2">
                   {salle.nom}
                 </Link>
-                <span aria-hidden="true"> / </span>
               </li>
-              <li aria-current="page">{oeuvre.titre}</li>
             </ol>
           </nav>
           <div className="mt-auto max-w-3xl pt-16">
-            <div className="flex items-center gap-4">
-              {photo && <Embleme id={oeuvre.id} taille={48} anime className="shrink-0" />}
-              <p className="text-sm tracking-[0.2em] uppercase" style={{ color: palette.texte }}>
-                {salle.nom}
-                <span aria-hidden="true"> / </span>
-                {souvenir ? 'Souvenir du futur' : 'Fait vérifié'}
-              </p>
-            </div>
-            <p className={cn('chiffres mt-5 text-[clamp(4rem,14vw,9rem)]', souvenir && 'chiffres-contour')} style={styleAnnee}>
+            <p className={cn('chiffres text-[clamp(4rem,14vw,9rem)]', souvenir && 'chiffres-contour')} style={styleAnnee}>
               <span className="sr-only">Année </span>
               {oeuvre.annee}
             </p>
@@ -156,7 +145,14 @@ export default function PageOeuvre({ id }: { id: string }) {
           <h2 id="titre-notice" className="sr-only">
             Notice
           </h2>
-          <p className={cn('text-[0.9375rem]', souvenir ? 'text-incertain' : 'text-succes')}>{statutOeuvre(oeuvre)}</p>
+          <p
+            className={cn(
+              'max-w-[52ch] border-l-2 pl-3 text-[0.9375rem]',
+              souvenir ? 'border-dashed border-incertain text-incertain' : 'border-succes text-succes',
+            )}
+          >
+            {statutOeuvre(oeuvre)}
+          </p>
           <div role="group" aria-label="Version du texte" className="inline-flex rounded-sm border border-controle p-1">
             {(
               [
@@ -187,12 +183,6 @@ export default function PageOeuvre({ id }: { id: string }) {
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 border-t border-ligne pt-5 text-[0.9375rem]">
             <dt className="text-texte-2">Qui</dt>
             <dd>{oeuvre.qui}</dd>
-            <dt className="text-texte-2">Salle</dt>
-            <dd>
-              <Link href={`/salles/${salle.id}`} className="lien text-texte">
-                {salle.nom}
-              </Link>
-            </dd>
             <dt className="text-texte-2">Durée</dt>
             <dd className="flex items-center gap-2">
               <Clock aria-hidden="true" className="size-4 text-texte-2" />
@@ -221,11 +211,7 @@ export default function PageOeuvre({ id }: { id: string }) {
             </dd>
           </dl>
 
-          {souvenir ? (
-            <p className="border-l-2 border-dashed border-incertain pl-3 text-[0.9375rem]">
-              Ce récit est un souvenir du futur, imaginé par l'équipe du musée. Aucune source ne peut encore le confirmer.
-            </p>
-          ) : (
+          {!souvenir && oeuvre.sources.length > 0 && (
             <div className="space-y-2">
               <h2 className="font-semibold">Sources</h2>
               <ul className="space-y-1.5 text-[0.9375rem]">

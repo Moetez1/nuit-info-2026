@@ -12,7 +12,6 @@ import {
   HeartPulse,
   Leaf,
   LoaderCircle,
-  Plus,
   Rocket,
   Type,
   type LucideIcon,
@@ -23,6 +22,7 @@ import { OEUVRES } from '@/data/oeuvres'
 import { SALLES } from '@/data/salles'
 import type { SalleId } from '@/data/types'
 import { composerVisite, ErreurDemande, lireSante } from '@/lib/api'
+import { signalerHorsSujet } from '@/lib/libelles'
 import { masquerDonneesPerso } from '@/lib/parcours/masquer'
 import {
   BESOINS,
@@ -60,17 +60,10 @@ const ICONES_BESOINS: Record<Besoin, LucideIcon> = {
 }
 
 const DETAILS_DUREES: Record<Duree, string> = {
-  20: 'Express, 2 ou 3 œuvres',
-  45: 'Classique, 4 à 6 œuvres',
-  90: 'Grand tour, 8 œuvres',
+  20: '2 ou 3 œuvres',
+  45: '4 à 6 œuvres',
+  90: '8 œuvres',
 }
-
-const SUGGESTIONS = [
-  'On vient avec des enfants.',
-  "J'adore l'espace et les robots.",
-  'Je veux surtout voir le futur.',
-  'Seulement des faits réels.',
-]
 
 const DUREE_MOYENNE = OEUVRES.reduce((t, o) => t + o.dureeMin, 0) / OEUVRES.length
 
@@ -83,22 +76,19 @@ function basculer<T>(liste: T[], valeur: T, actif: boolean): T[] {
 function annoncer(p: ParcoursResultat): string {
   const base = `Visite prête : ${pluriel(p.etapes.length, 'étape')}, ${p.dureeTotale} minutes.`
   if (p.mode === 'sans-ia') return `${base} Composée sans IA.`
-  const doutes = p.incertitudes.length + (p.horsSujet ? 1 : 0)
+  const doutes = p.incertitudes.length + (signalerHorsSujet(p) ? 1 : 0)
   return `${base} Confiance ${LIBELLES_CONFIANCE[p.confiance]}.${doutes ? ` ${pluriel(doutes, 'point')} à vérifier.` : ''}`
 }
 
-function Etape({ numero, titre, aide, children }: { numero: number; titre: string; aide?: string; children: ReactNode }) {
+function Etape({ numero, titre, children }: { numero: number; titre: string; children: ReactNode }) {
   return (
-    <fieldset className="grid grid-cols-[2rem_1fr] gap-x-3">
-      <span aria-hidden="true" className="chiffres pt-1 text-2xl text-accent">
+    <fieldset className="grid gap-x-3 sm:grid-cols-[1.75rem_1fr]">
+      <span aria-hidden="true" className="chiffres hidden pt-0.5 text-xl text-texte-2 sm:block">
         {numero}
       </span>
       <div className="min-w-0">
-        <legend className="text-lg font-semibold">
-          {titre}
-          {aide && <span className="ml-2 text-sm font-normal text-texte-2">{aide}</span>}
-        </legend>
-        <div className="mt-3">{children}</div>
+        <legend className="text-lg font-semibold">{titre}</legend>
+        <div className="mt-3.5">{children}</div>
       </div>
     </fieldset>
   )
@@ -205,28 +195,21 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
     requestAnimationFrame(() => refTitreResultat.current?.focus())
   }
 
-  function ajouterSuggestion(s: string) {
-    setPrecision((p) => (p.includes(s) ? p : `${p ? `${p.trim()} ` : ''}${s}`).slice(0, PRECISION_MAX))
-  }
-
   const chargement = statut === 'chargement'
 
   return (
     <section id="composer" aria-labelledby="titre-copilote" className="scroll-mt-20">
       <div className="max-w-2xl">
-        <p className="text-sm tracking-[0.2em] text-texte-2 uppercase">Le copilote</p>
-        <h2 id="titre-copilote" className="titre-large mt-4 text-[2.4rem] leading-none sm:text-[4rem]">
+        <h2 id="titre-copilote" className="titre-large text-[2.4rem] leading-none sm:text-[4rem]">
           Composer ma visite
         </h2>
-        <p className="mt-5 text-lg leading-relaxed text-texte-2">
-          Dites combien de temps vous avez et ce qui vous plaît. Le copilote choisit les œuvres et dit quand il doute.
-        </p>
+        <p className="mt-5 text-lg leading-relaxed text-texte-2">Le copilote choisit les œuvres et dit quand il doute.</p>
       </div>
 
-      <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-20">
-        <form onSubmit={soumettre} aria-busy={chargement} className="space-y-12" noValidate>
+      <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
+        <form onSubmit={soumettre} aria-busy={chargement} className="space-y-11" noValidate>
           <Etape numero={1} titre="Combien de temps ?">
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-col gap-2 sm:flex-row sm:gap-2.5">
               {DUREES.map((d) => (
                 <Choix
                   key={d}
@@ -244,8 +227,8 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             </div>
           </Etape>
 
-          <Etape numero={2} titre="Ce qui vous attire" aide="facultatif">
-            <div className="flex flex-wrap gap-2.5">
+          <Etape numero={2} titre="Ce qui vous attire">
+            <div className="flex flex-wrap gap-2">
               {SALLES.map((s) => (
                 <Choix
                   key={s.id}
@@ -262,8 +245,8 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             </div>
           </Etape>
 
-          <Etape numero={3} titre="Vos besoins" aide="facultatif">
-            <div className="flex flex-wrap gap-2.5">
+          <Etape numero={3} titre="Vos besoins">
+            <div className="flex flex-wrap gap-2">
               {BESOINS.map((b) => (
                 <Choix
                   key={b}
@@ -280,42 +263,30 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             </div>
           </Etape>
 
-          <Etape numero={4} titre="Un mot de plus" aide="facultatif">
+          <Etape numero={4} titre="Un mot de plus">
             <label htmlFor="precision" className="sr-only">
               Un mot de plus pour le copilote
             </label>
             <textarea
               id="precision"
               name="precision"
-              rows={3}
               maxLength={PRECISION_MAX}
               autoComplete="off"
               value={precision}
               onChange={(e) => setPrecision(e.target.value)}
-              aria-describedby={`${idAide} ${idCompteur}${masques.length ? ` ${idMasque}` : ''}`}
+              rows={2}
+              aria-describedby={`${idAide}${precision ? ` ${idCompteur}` : ''}${masques.length ? ` ${idMasque}` : ''}`}
               disabled={sansIA}
-              placeholder="Par exemple : on vient avec deux enfants fans de fusées."
+              placeholder="Par exemple : deux enfants fans de fusées."
               className="block w-full resize-y rounded-lg border border-controle bg-surface px-3.5 py-3 text-base text-texte placeholder:text-texte-2/70 hover:border-texte disabled:opacity-50"
             />
-            <div className="mt-2.5 flex flex-wrap items-center gap-2">
-              {SUGGESTIONS.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  disabled={sansIA}
-                  onClick={() => ajouterSuggestion(s)}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-ligne px-3 text-sm text-texte-2 transition-colors hover:border-accent hover:text-texte disabled:opacity-50"
-                >
-                  <Plus aria-hidden="true" className="size-3.5" />
-                  {s}
-                </button>
-              ))}
-            </div>
-            <div className="mt-2.5 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-texte-2">
-              <p id={idAide}>N'écrivez pas votre nom. E-mails, liens et numéros sont masqués avant l'envoi.</p>
-              <p id={idCompteur} className="tabular-nums">
-                {precision.length}/{PRECISION_MAX}
-              </p>
+            <div className="mt-2 flex justify-between gap-4 text-sm text-texte-2">
+              <p id={idAide}>{sansIA ? 'Ignoré sans IA.' : 'Pas de nom. E-mails, liens et numéros sont masqués.'}</p>
+              {precision && (
+                <p id={idCompteur} className="shrink-0 tabular-nums">
+                  {precision.length}/{PRECISION_MAX}
+                </p>
+              )}
             </div>
             {masques.length > 0 && (
               <p id={idMasque} className="mt-1 text-sm text-incertain">
@@ -324,24 +295,8 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
             )}
           </Etape>
 
-          <div className="space-y-4 border-t border-ligne pt-7">
-            <label className="flex cursor-pointer items-start gap-3">
-              <input
-                type="checkbox"
-                checked={sansIA}
-                onChange={(e) => setSansIA(e.target.checked)}
-                className="mt-0.5 size-6 shrink-0 accent-accent"
-                aria-describedby="sans-ia-aide"
-              />
-              <span>
-                <span className="font-medium">Composer sans IA</span>
-                <span id="sans-ia-aide" className="block text-sm text-texte-2">
-                  Instantané. Rien ne quitte votre appareil. Seules les cases cochées comptent.
-                </span>
-              </span>
-            </label>
-
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="space-y-5 border-t border-ligne pt-7">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <button
                 ref={refBouton}
                 type="submit"
@@ -351,14 +306,26 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
                 {chargement && <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />}
                 {chargement ? 'Composition en cours' : 'Composer ma visite'}
               </button>
-              {chargement && (
+              {chargement ? (
                 <button type="button" onClick={annuler} className="bouton bouton-ligne">
                   Annuler
                 </button>
+              ) : (
+                <label className="flex min-h-11 cursor-pointer items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={sansIA}
+                    onChange={(e) => setSansIA(e.target.checked)}
+                    className="size-5 shrink-0 accent-accent"
+                  />
+                  <span>
+                    Sans IA<span className="text-texte-2">, rien ne quitte votre appareil</span>
+                  </span>
+                </label>
               )}
             </div>
             <p className="text-sm text-texte-2">
-              {iaActive ? "Un seul appel à l'IA par visite. Rien n'est enregistré." : "Les règles du musée composent la visite. Aucun appel à l'IA."}{' '}
+              {santeChargee && !sansIA && !iaActive && 'Copilote indisponible : les règles du musée composent la visite. '}
               <Link href="/copilote" className="lien">
                 Comment marche notre copilote ?
               </Link>
@@ -416,9 +383,7 @@ export function PanneauCopilote({ initial }: { initial?: DemandeVisite }) {
                   <dt className="text-texte-2">Œuvres</dt>
                   <dd className="tabular-nums">Environ {estimation}</dd>
                 </dl>
-                <p className="border-t border-dashed border-ligne pt-4 text-sm text-texte-2">
-                  Votre parcours apparaîtra ici, puis s'allumera dans le couloir du temps.
-                </p>
+                <p className="border-t border-dashed border-ligne pt-4 text-sm text-texte-2">Votre parcours s'affichera ici.</p>
               </div>
             )}
           </div>

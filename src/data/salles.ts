@@ -18,7 +18,7 @@ export const SALLES: Salle[] = [
     nom: 'Le corps réparé',
     description: 'Vaccins, gènes et soins : des maladies reculent.',
     ordre: 2,
-    acces: 'De plain-pied, maquettes à toucher.',
+    acces: 'De plain-pied, sièges devant chaque œuvre.',
   },
   {
     id: 'planete',

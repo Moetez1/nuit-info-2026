@@ -12,11 +12,7 @@ function Pied() {
   return (
     <footer className="mt-44 border-t border-ligne bg-surface sm:mt-64">
       <div className="contenu grid gap-8 py-12 text-[0.9375rem] text-texte-2 sm:grid-cols-2">
-        <div className="max-w-prose space-y-2">
-          <p className="font-semibold text-texte">Musée des réussites 2006-2046</p>
-          <p>Fait pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.</p>
-          <p>Les œuvres après 2026 sont des fictions. Aucun cookie, aucun traceur.</p>
-        </div>
+        <p className="max-w-prose">Fait pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.</p>
         <nav aria-label="Liens de pied de page">
           <ul className="space-y-2">
             <li>
@@ -26,7 +22,7 @@ function Pied() {
             </li>
             <li>
               <Link href="/copilote#scenarios" className="lien">
-                Scénarios de test pour le jury
+                Tests pour le jury
               </Link>
             </li>
             <li>
