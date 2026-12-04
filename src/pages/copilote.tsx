@@ -153,7 +153,7 @@ export default function PageCopilote() {
               Si Gemini met plus de 20 secondes, tombe en panne ou n'a plus de quota, les règles du musée composent la visite
               d'après vos cases. Si notre serveur ne répond pas, votre navigateur s'en charge seul.
             </p>
-            <p>Vous pouvez aussi cocher Composer sans IA. C'est instantané, et rien ne quitte votre appareil.</p>
+            <p>Vous pouvez aussi cocher Sans IA, sous le bouton. C'est instantané, et rien ne quitte votre appareil.</p>
           </Section>
 
           <Section id="securite" titre="La clé reste sur le serveur">
