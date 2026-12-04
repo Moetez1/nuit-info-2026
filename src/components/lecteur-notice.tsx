@@ -1,16 +1,15 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { Square, Volume2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const synthese = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null
 
-/**
- * Reads a text aloud with the device's own speech synthesis: offline, no AI, nothing sent.
- * Give it a `key` tied to the text so it resets (and stops reading) when the text changes.
- */
 export function LecteurNotice({ texte }: { texte: string }) {
   const [enLecture, setEnLecture] = useState(false)
 
-  // Stop reading when leaving the page or switching text.
   useEffect(() => () => synthese?.cancel(), [])
 
   if (!synthese) return null
@@ -39,7 +38,7 @@ export function LecteurNotice({ texte }: { texte: string }) {
       type="button"
       onClick={basculer}
       data-lecture={enLecture || undefined}
-      className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-controle bg-vitrine px-4 font-medium hover:border-encre data-lecture:border-klein data-lecture:text-klein"
+      className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-controle bg-surface px-4 font-medium hover:border-texte data-lecture:border-accent data-lecture:text-accent"
     >
       {enLecture ? <Square aria-hidden="true" className="size-4" /> : <Volume2 aria-hidden="true" className="size-4" />}
       {enLecture ? 'Arrêter la lecture' : 'Écouter la notice'}

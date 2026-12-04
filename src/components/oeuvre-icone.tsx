@@ -1,3 +1,7 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import {
   Accessibility, Atom, Bike, Binary, Bird, Bone, BookOpen, Baby, Brain, Building2, Clock, Cpu, Dna, Droplets, Ear,
   Eye, Factory, Fish, Flame, Globe, Hand, HandHeart, HeartPulse, Languages, Leaf, Lightbulb, Map, Microscope, Moon,

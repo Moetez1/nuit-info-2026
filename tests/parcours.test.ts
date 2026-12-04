@@ -1,3 +1,7 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { describe, expect, it } from 'vitest'
 import { OEUVRES } from '../src/data/oeuvres'
 import { SALLES_PAR_ID } from '../src/data/salles'
@@ -116,7 +120,7 @@ describe('appliquerGardeFous (checks on AI answers)', () => {
     )
     expect(r.etapes.map((e) => e.oeuvreId)).toEqual([ids[0]])
     expect(r.confiance).toBe('faible')
-    expect(r.incertitudes.join(' ')).toMatch(/n'existent pas dans la collection/)
+    expect(r.incertitudes.join(' ')).toMatch(/n'existe pas dans la collection/)
   })
 
   it('trims tours that are too long and says so', () => {
@@ -126,7 +130,7 @@ describe('appliquerGardeFous (checks on AI answers)', () => {
       OEUVRES,
     )
     expect(r.dureeTotale).toBeLessThanOrEqual(22)
-    expect(r.incertitudes.join(' ')).toMatch(/retirée\(s\) pour tenir dans vos 20 minutes/)
+    expect(r.incertitudes.join(' ')).toMatch(/étapes retirées pour tenir dans vos 20 minutes/)
   })
 
   it('takes durations from the catalog and sorts stops in walking order', () => {

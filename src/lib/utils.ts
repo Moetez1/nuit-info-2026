@@ -1,6 +1,6 @@
-/**
- * Joins class names, skipping falsy values. Our class lists never contain conflicting
- * Tailwind utilities, so a full tailwind-merge engine (~40 KB) is not needed.
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
  */
 export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(' ')

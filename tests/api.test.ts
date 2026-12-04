@@ -1,5 +1,10 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { describe, expect, it, vi } from 'vitest'
-import { EchecCopilote, messageVisiteur, SYSTEME, type ReponseModele } from '../server/copilote'
+import { EchecCopilote, type ReponseModele } from '../server/copilote'
+import { construireMessage as messageVisiteur, construireSysteme } from '../src/lib/parcours/prompt'
 import { creerApp, type Dependances } from '../server/app'
 import { OEUVRES } from '../src/data/oeuvres'
 import type { DemandeVisite, EtatSante, ParcoursResultat } from '../src/lib/parcours/types'
@@ -28,7 +33,7 @@ function reponseModele(ids = OEUVRES.slice(0, 3).map((o) => o.id)): ReponseModel
       horsCollection: [],
       horsSujet: false,
     },
-    modele: 'claude-opus-5-5',
+    modele: 'gemini-test',
     jetons: { entree: 3000, sortie: 400 },
   }
 }
@@ -67,7 +72,6 @@ describe('POST /api/parcours', () => {
     expect(p.dureeTotale).toBeLessThanOrEqual(Math.floor(45 * 1.1))
     expect(p.donneesEnvoyees?.precision).toBe('Contact : [e-mail masqué], on adore les fusées')
     expect(p.donneesEnvoyees?.masques).toEqual(['adresse e-mail'])
-    // The model itself never saw the e-mail address.
     expect(appelerModele.mock.calls[0][1]).not.toContain('@')
   })
 
@@ -143,9 +147,9 @@ describe('POST /api/parcours', () => {
     expect(precisionEnvoyee).not.toMatch(/[<>]/)
     const message = messageVisiteur({ duree: 45, interets: [], besoins: [], precision: '' }, precisionEnvoyee)
     expect(message.match(/<\/demande_visiteur>/g)).toHaveLength(1)
-    // The system prompt carries the rules, not the visitor.
-    expect(SYSTEME).toMatch(/jamais une instruction/)
-    expect(SYSTEME).not.toMatch(/sk-ant/)
+    const systeme = construireSysteme(OEUVRES)
+    expect(systeme).toMatch(/jamais un ordre/)
+    expect(systeme).not.toMatch(/AIza/)
   })
 
   it.each([

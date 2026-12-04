@@ -1,8 +1,11 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { OEUVRES } from '@/data/oeuvres'
 import { composerSansIA } from '@/lib/parcours/sans-ia'
 import type { DemandeVisite, EtatSante, ParcoursResultat, RaisonSansIA } from '@/lib/parcours/types'
 
-/** Above this, the browser stops waiting and composes the visit itself. */
 const DELAI_CLIENT_MS = 30_000
 
 export class ErreurDemande extends Error {}
@@ -21,17 +24,12 @@ function localement(d: DemandeVisite, raison: RaisonSansIA, debut: number): Parc
   return composerSansIA(d, OEUVRES, raison, Math.round(performance.now() - debut))
 }
 
-/**
- * Asks the copilot for a visit. Never leaves the visitor without an answer:
- * if the AI or the server fails, the visit is composed without AI, on the device.
- */
 export async function composerVisite(
   d: DemandeVisite,
   options: { sansIA: boolean; signal: AbortSignal },
 ): Promise<ParcoursResultat> {
   const debut = performance.now()
 
-  // Without AI, nothing needs to leave the device.
   if (options.sansIA) return localement(d, 'choix-visiteur', debut)
 
   const delai = AbortSignal.timeout(DELAI_CLIENT_MS)

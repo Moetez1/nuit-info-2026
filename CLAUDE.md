@@ -10,9 +10,12 @@
 ## Decisions taken (night of 3 Dec)
 - Team **EPI_CyberStein**. National subject chosen: **n° 1, the museum of human achievements 2006–2046** (3 subjects were offered; see `docs/SUJET.md`).
 - Défi worked here: **« Copilote Responsable »** (École Polytechnique de Sousse), brief and checklist in `docs/defis/copilote-responsable.md`. The README maps every requirement to where it is met.
-- AI: **Claude API** (Anthropic SDK, `claude-opus-5-5`, effort `low`), called only from `server/` (Vercel function `api/index.ts`). Key in `.env.local` locally (`scripts/definir-cle.ps1`), Vercel secret in production.
-- Hosting: **Vercel**, deployed with `scripts/deployer.ps1` (no GitHub remote; git stays local).
-- Design: `docs/DESIGN.md` (plaster + Klein blue, Archivo + Newsreader, the 2006–2026–2046 timeline as the one bold element).
+- AI: **Google Gemini API** (free tier, model `gemini-3.5-flash-lite` by default, env `GEMINI_MODELE`), called only from `server/` (Vercel function `api/index.ts`). Key `GEMINI_API_KEY` in `.env.local` (set with `scripts/definir-cle.ps1`), Vercel secret in production. The in-browser WebLLM approach was tried and dropped (GPU resets on integrated GPUs, 1 GB download, weak small models).
+- AI must be proven: live test battery `npm run eval:ia` (real API) on top of unit tests with a fake model.
+- Hosting: **Vercel** (static site + one function), deployed with `scripts/deployer.ps1` (no GitHub remote; git stays local).
+- Design: `docs/DESIGN.md` v2 "la nuit au musée": dark night palette with a moon-yellow accent, interactive three.js time corridor (2006 to 2046) driven by scroll, the composed visit lights up in 3D.
+- Copy rules from the user: short plain sentences, NO em dashes, guillemets, curly quotes, ellipsis characters, emojis or fancy symbols. French accents are kept.
+- Code rules from the user: NO comments in code. Each source file starts only with the header: `Musée des réussites 2006-2046 / Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.`
 
 ## Priorities (in order)
 1. **A deployed, working app** that clearly answers the subject. A rough feature that is live beats a perfect one that isn't.

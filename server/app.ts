@@ -1,10 +1,13 @@
-// HTTP layer of the copilot: one Web-standard handler used by Vercel (api/index.ts)
-// and by the Vite dev server. Dependencies are injectable for tests.
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { createHash } from 'node:crypto'
 import { OEUVRES } from '../src/data/oeuvres'
 import { appliquerGardeFous } from '../src/lib/parcours/garde-fous'
 import { masquerDonneesPerso, nettoyerPrecision } from '../src/lib/parcours/masquer'
-import { composerSansIA } from '../src/lib/parcours/sans-ia'
+import { detecterDetournement, detecterHorsSujet } from '../src/lib/parcours/prompt'
+import { composerSansIA, titreVisite } from '../src/lib/parcours/sans-ia'
 import {
   PRECISION_MAX,
   type DemandeVisite,
@@ -13,10 +16,9 @@ import {
   type RaisonSansIA,
 } from '../src/lib/parcours/types'
 import {
-  appelerClaude,
+  appelerGemini,
   cleConfiguree as cleConfigureeParDefaut,
   EchecCopilote,
-  EFFORT,
   MODELE,
   type ReponseModele,
 } from './copilote'
@@ -27,7 +29,6 @@ export interface Dependances {
   appelerModele: (d: DemandeVisite, precisionMasquee: string) => Promise<ReponseModele>
   cleConfiguree: () => boolean
   maintenant: () => number
-  /** Comma-separated extra origins allowed to call the API (besides same-origin). */
   originesAutorisees: string[]
 }
 
@@ -52,13 +53,12 @@ function empreinteVisiteur(request: Request): string {
     request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     request.headers.get('x-real-ip') ||
     'inconnu'
-  // Only a hash is kept, in memory, for 10 minutes.
   return createHash('sha256').update(ip).digest('hex').slice(0, 16)
 }
 
 function origineAutorisee(request: Request, autorisees: string[]): boolean {
   const origine = request.headers.get('origin')
-  if (!origine) return true // same-origin navigations and server-to-server calls
+  if (!origine) return true
   try {
     return new URL(origine).host === new URL(request.url).host || autorisees.includes(origine)
   } catch {
@@ -68,7 +68,7 @@ function origineAutorisee(request: Request, autorisees: string[]): boolean {
 
 export function creerApp(surcharges: Partial<Dependances> = {}) {
   const deps: Dependances = {
-    appelerModele: appelerClaude,
+    appelerModele: appelerGemini,
     cleConfiguree: cleConfigureeParDefaut,
     maintenant: () => Date.now(),
     originesAutorisees: (process.env.ORIGINES_AUTORISEES ?? '').split(',').map((s) => s.trim()).filter(Boolean),
@@ -90,7 +90,6 @@ export function creerApp(surcharges: Partial<Dependances> = {}) {
       ia: raison ? 'indisponible' : 'disponible',
       raison,
       modele: MODELE,
-      effort: EFFORT,
       appelsIA: compteurs.appelsIA,
       appelsDepuisCache: compteurs.appelsDepuisCache,
     }
@@ -141,13 +140,21 @@ export function creerApp(surcharges: Partial<Dependances> = {}) {
       disjoncteur.succes()
     } catch (e) {
       const raison = e instanceof EchecCopilote ? e.raison : 'erreur'
-      // A refusal is about this request, not about the service being down.
       if (raison !== 'refus') disjoncteur.echec(deps.maintenant())
-      console.warn(`[copilote] mode sans IA : ${raison}`) // never logs the visitor's text
+      console.warn(`[copilote] mode sans IA : ${raison}`)
       return sansIA(raison)
     }
 
-    const verifiee = appliquerGardeFous(reponse.sortie, demande, OEUVRES)
+    const detournement = detecterDetournement(demande.precision)
+    const sortie = { ...reponse.sortie, titre: titreVisite(demande) }
+    sortie.horsSujet = sortie.horsSujet || detournement || detecterHorsSujet(demande.precision)
+    const verifiee = appliquerGardeFous(sortie, demande, OEUVRES)
+    if (detournement) {
+      verifiee.incertitudes.unshift(
+        "Votre texte demandait autre chose qu'une visite (secrets, règles). Le copilote l'a ignoré. Il n'a d'ailleurs aucune clé.",
+      )
+    }
+    if (sortie.horsSujet && verifiee.confiance === 'elevee') verifiee.confiance = 'moyenne'
     const resultat: ParcoursResultat = {
       mode: 'ia',
       raisonSansIA: null,

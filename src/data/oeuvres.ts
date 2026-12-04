@@ -1,29 +1,27 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
+
 import type { Oeuvre } from './types'
 
-/**
- * Collection of the museum.
- * - annee <= 2026: archives (real, verified achievements, with sources).
- * - annee > 2026: souvenirs du futur (fiction, written from 2046 looking back).
- * Sorted by year, ascending.
- */
 export const OEUVRES: Oeuvre[] = [
   {
     id: 'microcredit-grameen',
-    titre: 'Le microcrédit salué par le prix Nobel de la paix',
+    titre: 'Le microcrédit reçoit le prix Nobel de la paix',
     annee: 2006,
     salle: 'solidarite',
-    accroche:
-      "Prêter quelques dollars à celles et ceux que les banques refusaient : une idée simple, saluée en 2006.",
+    accroche: 'En 2006, le prix Nobel de la paix récompense une idée simple : prêter aux plus pauvres.',
     notice:
-      "En 2006, le prix Nobel de la paix est attribué conjointement à l'économiste bangladais Muhammad Yunus et à la Grameen Bank, la « banque des villages », pour leurs efforts en faveur d'un développement économique et social construit à partir de la base.\n\nL'idée naît après la famine de 1974 au Bangladesh. Muhammad Yunus prête alors 27 dollars, de sa poche, à 42 familles que les banques jugeaient trop pauvres pour emprunter. Elles remboursent. La Grameen Bank prête ensuite à de petits groupes solidaires, surtout à des femmes : en 2007, elles représentent 97 % de ses emprunteurs.\n\nLe microcrédit n'a pas effacé la pauvreté, et il a ses critiques. Mais il a posé autrement une vieille question : à qui fait-on confiance ?",
+      "En 2006, le prix Nobel de la paix va à l'économiste Muhammad Yunus et à la Grameen Bank, la banque des villages du Bangladesh. L'idée naît après la famine de 1974. Yunus prête 27 dollars de sa poche à 42 familles trop pauvres pour les banques. Elles remboursent.\n\nLa Grameen Bank prête ensuite à de petits groupes, surtout à des femmes. En 2007, elles sont 97 % de ses emprunteurs. Le microcrédit n'a pas effacé la pauvreté, et il a ses critiques.",
     lectureFacile:
-      "Muhammad Yunus prête un peu d'argent à des personnes pauvres. Les banques refusaient de les aider. En 2006, il reçoit le prix Nobel de la paix.",
+      "Muhammad Yunus prête un peu d'argent à des personnes pauvres. Les banques ne voulaient pas les aider. En 2006, il reçoit le prix Nobel de la paix.",
     qui: 'Muhammad Yunus et la Grameen Bank',
     dureeMin: 5,
     enfants: false,
     audioDescription: true,
     tactile: false,
-    motsCles: ['solidarité', 'pauvreté', 'économie', 'femmes', 'prix nobel'],
+    motsCles: ['solidarité', 'pauvreté', 'économie', 'femmes', 'prix nobel', 'argent', 'banque'],
     icone: 'HandHeart',
     sources: [
       {
@@ -36,21 +34,20 @@ export const OEUVRES: Oeuvre[] = [
   },
   {
     id: 'foldit-joueurs-proteine',
-    titre: 'Des joueurs en ligne résolvent une énigme de biologie',
+    titre: 'Des joueurs résolvent une énigme de biologie',
     annee: 2011,
     salle: 'savoirs',
-    accroche:
-      "Une énigme résistait aux chercheurs depuis plus de dix ans. Des joueurs l'ont résolue en trois semaines.",
+    accroche: 'Des joueurs en ligne résolvent en trois semaines une énigme vieille de plus de dix ans.',
     notice:
-      "Foldit est un jeu en ligne créé à l'université de Washington et ouvert au public en 2008. On y plie des protéines virtuelles comme on manipule un casse-tête en trois dimensions : le pliage le plus juste rapporte le plus de points.\n\nUn jour, l'équipe soumet aux joueurs une vraie énigme : la forme d'une protéase, une enzyme d'un virus qui provoque un sida chez le singe. Depuis plus de dix ans, les méthodes habituelles échouaient. En trois semaines, les joueurs proposent des modèles assez précis pour que les chercheurs déterminent enfin sa structure.\n\nEn septembre 2011, l'article scientifique paraît avec deux équipes de joueurs parmi ses auteurs. Cette structure pourrait aider à concevoir des médicaments contre les rétrovirus, dont celui du sida humain.",
+      "Foldit est un jeu en ligne de l'université de Washington, ouvert au public en 2008. On y plie des protéines virtuelles, comme un casse-tête en 3D. Le pliage le plus juste rapporte le plus de points.\n\nUn jour, les joueurs reçoivent une vraie énigme : la forme d'une enzyme d'un virus qui donne un sida au singe. Les chercheurs échouaient depuis plus de dix ans. En trois semaines, leurs modèles permettent enfin de la trouver. L'article paraît en septembre 2011, avec deux équipes de joueurs parmi ses auteurs.",
     lectureFacile:
-      "Foldit est un jeu sur ordinateur. Des joueurs ont aidé des savants à comprendre la forme d'une molécule. Ils ont trouvé en trois semaines.",
+      "Foldit est un jeu sur ordinateur. Des joueurs ont aidé des savants à trouver la forme d'une molécule. Ils ont réussi en trois semaines.",
     qui: "Les joueurs de Foldit et l'université de Washington",
     dureeMin: 6,
     enfants: true,
     audioDescription: true,
     tactile: true,
-    motsCles: ['science participative', 'jeu vidéo', 'biologie', 'numérique', 'enfants'],
+    motsCles: ['science participative', 'jeu vidéo', 'biologie', 'numérique', 'enfants', 'jeu', 'protéine'],
     icone: 'Puzzle',
     sources: [
       { titre: 'Foldit (Wikipédia)', url: 'https://fr.wikipedia.org/wiki/Foldit' },
@@ -63,21 +60,20 @@ export const OEUVRES: Oeuvre[] = [
   },
   {
     id: 'boson-de-higgs',
-    titre: 'Le boson de Higgs, enfin observé',
+    titre: 'Le boson de Higgs enfin observé',
     annee: 2012,
     salle: 'savoirs',
-    accroche:
-      "Imaginée en 1964, une particule clé de la physique est observée au CERN le 4 juillet 2012.",
+    accroche: 'Imaginée en 1964, cette particule est enfin observée au CERN le 4 juillet 2012.',
     notice:
-      "Le 4 juillet 2012, au CERN, près de Genève, les équipes des expériences ATLAS et CMS annoncent la découverte d'une nouvelle particule. Elle est née dans le Grand collisionneur de hadrons, le LHC, un anneau souterrain de 27 kilomètres où des protons se percutent à très haute énergie.\n\nCette particule, le boson de Higgs, avait été imaginée dès 1964 par plusieurs physiciens, dont Robert Brout, François Englert et Peter Higgs. Elle signale un champ invisible qui donne leur masse à des particules élémentaires comme les électrons. Elle est si rare qu'elle n'apparaît qu'environ une fois sur un milliard de collisions.\n\nIl aura fallu près de cinquante ans d'attente et le travail de milliers de personnes. En 2013, François Englert et Peter Higgs reçoivent le prix Nobel de physique.",
+      "Le 4 juillet 2012, au CERN près de Genève, les expériences ATLAS et CMS annoncent une nouvelle particule. Elle naît dans le LHC, un anneau souterrain de 27 kilomètres où des protons se percutent.\n\nRobert Brout, François Englert et Peter Higgs, entre autres, l'avaient imaginée dès 1964. Elle signale un champ invisible qui donne leur masse à des particules comme les électrons. Elle apparaît environ une fois sur un milliard de collisions. En 2013, Englert et Higgs reçoivent le prix Nobel de physique.",
     lectureFacile:
-      "Le boson de Higgs est une toute petite particule. Des savants l'avaient imaginée en 1964. On l'a enfin observée en 2012, dans une immense machine.",
-    qui: 'Les collaborations ATLAS et CMS au CERN',
+      "Le boson de Higgs est une toute petite particule. Des savants l'avaient imaginée en 1964. On l'a vue en 2012, dans une très grande machine.",
+    qui: 'Les équipes ATLAS et CMS du CERN',
     dureeMin: 8,
     enfants: false,
     audioDescription: false,
     tactile: false,
-    motsCles: ['physique', 'particules', 'cern', 'science', 'matière'],
+    motsCles: ['physique', 'particules', 'cern', 'science', 'matière', 'atome'],
     icone: 'Atom',
     sources: [
       { titre: 'Le boson de Higgs (CERN)', url: 'https://home.cern/science/physics/higgs-boson' },
@@ -87,21 +83,20 @@ export const OEUVRES: Oeuvre[] = [
   },
   {
     id: 'crispr-cas9',
-    titre: 'CRISPR-Cas9, des ciseaux pour corriger les gènes',
+    titre: 'CRISPR-Cas9, des ciseaux pour les gènes',
     annee: 2012,
     salle: 'corps',
-    accroche:
-      "En étudiant comment une bactérie se défend contre les virus, deux chercheuses ont mis au point un outil pour modifier l'ADN.",
+    accroche: "Deux chercheuses font de la défense d'une bactérie un outil pour modifier l'ADN.",
     notice:
-      "Certaines bactéries gardent en mémoire des morceaux d'ADN des virus qui les ont attaquées. Grâce à cette mémoire, une protéine, Cas9, reconnaît l'intrus et coupe son ADN. C'est ce système de défense qu'étudie la microbiologiste française Emmanuelle Charpentier.\n\nAvec la biochimiste américaine Jennifer Doudna, elle montre en 2012, dans la revue Science, que l'on peut programmer ces « ciseaux moléculaires » pour couper l'ADN à l'endroit choisi. La technique se répand très vite dans les laboratoires du monde entier.\n\nEn 2020, les deux chercheuses reçoivent le prix Nobel de chimie. En 2023, un premier traitement fondé sur cette technique est autorisé contre la drépanocytose, une maladie du sang. Ses usages soulèvent aussi des questions éthiques, débattues publiquement.",
+      "Certaines bactéries gardent en mémoire des morceaux d'ADN des virus qui les ont attaquées. Avec cette mémoire, une protéine, Cas9, reconnaît l'intrus et coupe son ADN. La Française Emmanuelle Charpentier étudie ce système.\n\nEn 2012, avec l'Américaine Jennifer Doudna, elle montre qu'on peut programmer ces ciseaux pour couper l'ADN où l'on veut. Elles reçoivent le prix Nobel de chimie en 2020. En 2023, un premier traitement est autorisé contre la drépanocytose, une maladie du sang. La technique pose aussi des questions éthiques.",
     lectureFacile:
-      "Les gènes sont comme le mode d'emploi de notre corps. Deux chercheuses ont inventé un outil pour corriger ce mode d'emploi. Il aide déjà à soigner une maladie du sang.",
+      "Les gènes sont le mode d'emploi de notre corps. Deux chercheuses ont inventé un outil pour corriger ce mode d'emploi. Il aide déjà à soigner une maladie du sang.",
     qui: 'Emmanuelle Charpentier et Jennifer Doudna',
     dureeMin: 8,
     enfants: false,
     audioDescription: true,
     tactile: true,
-    motsCles: ['génétique', 'santé', 'adn', 'médecine', 'prix nobel'],
+    motsCles: ['génétique', 'santé', 'adn', 'médecine', 'prix nobel', 'gènes'],
     icone: 'Dna',
     sources: [
       {
@@ -114,21 +109,20 @@ export const OEUVRES: Oeuvre[] = [
   },
   {
     id: 'cartographie-haiyan',
-    titre: 'Cartographier à distance après le typhon Haiyan',
+    titre: 'Des cartes en ligne après le typhon Haiyan',
     annee: 2013,
     salle: 'solidarite',
-    accroche:
-      "Depuis 82 pays, des bénévoles dessinent en ligne les rues et les maisons des Philippines pour guider les secours.",
+    accroche: 'Depuis 82 pays, des bénévoles dessinent en ligne les rues des Philippines pour guider les secours.',
     notice:
-      "Le 8 novembre 2013, le typhon Haiyan frappe les Philippines. Dès la veille, des bénévoles d'OpenStreetMap, la carte libre du monde que chacun peut modifier, commencent à dessiner la ville de Tacloban à partir d'images satellites.\n\nL'équipe humanitaire d'OpenStreetMap coordonne l'effort. En un mois, plus de 1 600 bénévoles ajoutent ou corrigent plus de 4,5 millions d'éléments, routes et bâtiments. Début 2014, on compte 1 670 contributeurs venus de 82 pays. Presque chaque bâtiment de Tacloban figure sur la carte.\n\nLa Croix-Rouge et d'autres organisations impriment ces cartes en grand format pour leurs équipes sur le terrain. Pas besoin d'être sur place pour aider : un ordinateur, une connexion et un peu de temps suffisent.",
+      "Le 8 novembre 2013, le typhon Haiyan frappe les Philippines. Dès la veille, des bénévoles d'OpenStreetMap, la carte libre que chacun peut modifier, dessinent la ville de Tacloban à partir d'images satellites.\n\nEn un mois, plus de 1 600 bénévoles ajoutent ou corrigent plus de 4,5 millions d'éléments, routes et bâtiments. Presque chaque bâtiment de Tacloban est sur la carte. La Croix-Rouge et d'autres organisations impriment ces cartes pour leurs équipes. Pour aider, un ordinateur et un peu de temps suffisent.",
     lectureFacile:
-      "En 2013, une tempête très forte frappe les Philippines. Des bénévoles du monde entier dessinent des cartes sur Internet. Les secours utilisent ces cartes pour aider les habitants.",
-    qui: "Les bénévoles d'OpenStreetMap et l'équipe humanitaire HOT",
+      "En 2013, une tempête très forte frappe les Philippines. Des bénévoles du monde entier dessinent des cartes sur Internet. Les secours s'en servent pour aider les habitants.",
+    qui: "Les bénévoles d'OpenStreetMap et l'équipe HOT",
     dureeMin: 4,
     enfants: true,
     audioDescription: true,
     tactile: true,
-    motsCles: ['cartographie', 'bénévoles', 'humanitaire', 'numérique', 'solidarité'],
+    motsCles: ['cartographie', 'bénévoles', 'humanitaire', 'numérique', 'solidarité', 'carte', 'tempête'],
     icone: 'Map',
     sources: [
       {
@@ -143,18 +137,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Philae se pose sur une comète',
     annee: 2014,
     salle: 'ciel',
-    accroche:
-      "Après dix ans de voyage, un petit robot européen se pose pour la première fois sur le noyau d'une comète.",
+    accroche: 'Après dix ans de voyage, un petit robot européen se pose pour la première fois sur une comète.',
     notice:
-      "Parti de la Terre en mars 2004 avec la sonde Rosetta de l'Agence spatiale européenne, Philae voyage plus de dix ans. Le 12 novembre 2014, à 510 millions de kilomètres de nous, il se pose sur la comète 67P/Tchourioumov-Guérassimenko : c'est le premier atterrissage contrôlé sur un noyau de comète.\n\nRien ne se passe comme prévu. Les harpons ne se déploient pas, le robot rebondit deux fois et s'immobilise à l'ombre d'une paroi, loin du site choisi. Il travaille environ soixante heures, envoie les premières images prises depuis la surface d'une comète, puis s'endort faute d'énergie.\n\nSur cette comète, ce robot d'une centaine de kilos pèse autant qu'un objet d'un gramme sur Terre. En septembre 2016, Rosetta le retrouve, couché sur le côté dans une fissure.",
+      "Philae quitte la Terre en mars 2004 avec la sonde Rosetta, de l'Agence spatiale européenne. Le 12 novembre 2014, à 510 millions de kilomètres, il se pose sur la comète 67P. C'est le premier atterrissage contrôlé sur une comète.\n\nRien ne se passe comme prévu. Les harpons ne se déploient pas, le robot rebondit deux fois et s'arrête à l'ombre. Il travaille environ soixante heures, envoie les premières images prises à la surface d'une comète, puis s'endort faute d'énergie.",
     lectureFacile:
-      "Philae est un petit robot. Il a voyagé dix ans dans l'espace. En 2014, il se pose sur une comète, pour la première fois.",
+      "Philae est un petit robot. Il a voyagé dix ans dans l'espace. En 2014, il se pose sur une comète, une première.",
     qui: "L'Agence spatiale européenne et ses partenaires",
     dureeMin: 10,
     enfants: true,
     audioDescription: true,
     tactile: true,
-    motsCles: ['espace', 'comète', 'robot', 'europe', 'enfants'],
+    motsCles: ['espace', 'comète', 'robot', 'europe', 'enfants', 'sonde'],
     icone: 'Satellite',
     sources: [
       {
@@ -173,10 +166,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: "L'accord de Paris sur le climat",
     annee: 2015,
     salle: 'planete',
-    accroche:
-      "Le 12 décembre 2015, presque tous les pays du monde adoptent un but commun : limiter le réchauffement de la planète.",
+    accroche: 'Le 12 décembre 2015, presque tous les pays se fixent un but commun : limiter le réchauffement.',
     notice:
-      "Le 12 décembre 2015, à la fin de la COP21 au Bourget, près de Paris, l'accord de Paris est adopté par consensus. Il a été négocié par 196 parties : des États du monde entier et l'Union européenne.\n\nSon objectif : contenir le réchauffement de la planète bien en dessous de 2 °C par rapport à l'époque préindustrielle, et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays fixe lui-même sa contribution et doit la renouveler tous les cinq ans, avec une ambition plus forte que la précédente.\n\nL'accord entre en vigueur dès le 4 novembre 2016. Il ne suffit pas à lui seul : tout dépend de ce que chaque pays fait ensuite. Mais il a donné au monde une boussole commune.",
+      "Le 12 décembre 2015, à la fin de la COP21 au Bourget, près de Paris, l'accord de Paris est adopté par consensus. Il a été négocié par 196 parties : des États du monde entier et l'Union européenne.\n\nLe but : garder le réchauffement bien en dessous de 2 degrés par rapport à l'époque préindustrielle, et viser 1,5 degré. Chaque pays fixe sa contribution et la renouvelle tous les cinq ans, en plus ambitieux. L'accord entre en vigueur le 4 novembre 2016.",
     lectureFacile:
       "En 2015, presque tous les pays se mettent d'accord à Paris. Ils promettent de limiter le réchauffement de la Terre. Chaque pays doit faire des efforts.",
     qui: 'Les 196 parties réunies à la COP21',
@@ -184,7 +176,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: false,
     audioDescription: false,
     tactile: false,
-    motsCles: ['climat', 'réchauffement', 'diplomatie', 'planète', 'cop21'],
+    motsCles: ['climat', 'réchauffement', 'diplomatie', 'planète', 'cop21', 'paris'],
     icone: 'Globe',
     sources: [
       {
@@ -200,18 +192,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Les ondes gravitationnelles enfin captées',
     annee: 2015,
     salle: 'ciel',
-    accroche:
-      "À 1,3 milliard d'années-lumière, deux trous noirs fusionnent. Leur vibration atteint la Terre le 14 septembre 2015.",
+    accroche: 'Deux trous noirs fusionnent très loin, et leur vibration atteint la Terre le 14 septembre 2015.',
     notice:
-      "En 1916, Albert Einstein prédit que l'espace lui-même peut onduler, comme la surface d'un lac où l'on jette une pierre. Ces ondes gravitationnelles sont si faibles qu'il faudra presque un siècle pour en capter une.\n\nLe 14 septembre 2015, les deux détecteurs américains LIGO enregistrent un signal d'environ deux dixièmes de seconde. Il provient de la fusion de deux trous noirs, de 36 et 29 fois la masse du Soleil, à quelque 1,3 milliard d'années-lumière. Les équipes de LIGO et de Virgo, le détecteur européen installé près de Pise, l'annoncent ensemble le 11 février 2016.\n\nUne nouvelle façon d'explorer l'Univers commence : non plus seulement en le regardant, mais en l'écoutant. En 2017, Rainer Weiss, Barry Barish et Kip Thorne reçoivent le prix Nobel de physique.",
+      "En 1916, Albert Einstein prédit que l'espace peut onduler, comme un lac où l'on jette une pierre. Ces ondes sont si faibles qu'il faut presque un siècle pour en capter une.\n\nLe 14 septembre 2015, les deux détecteurs LIGO, aux États-Unis, captent un signal d'environ deux dixièmes de seconde. Il vient de deux trous noirs qui fusionnent, à 1,3 milliard d'années-lumière. LIGO et Virgo l'annoncent le 11 février 2016. En 2017, Rainer Weiss, Barry Barish et Kip Thorne reçoivent le prix Nobel de physique.",
     lectureFacile:
       "Deux trous noirs se sont rencontrés très loin de nous. Cela a fait vibrer l'espace. En 2015, des machines très sensibles ont capté cette vibration.",
-    qui: 'Les collaborations LIGO et Virgo',
+    qui: 'Les équipes LIGO et Virgo',
     dureeMin: 8,
     enfants: false,
     audioDescription: true,
     tactile: true,
-    motsCles: ['espace', 'trous noirs', 'physique', 'einstein', 'univers'],
+    motsCles: ['espace', 'trous noirs', 'physique', 'einstein', 'univers', 'trou noir'],
     icone: 'Orbit',
     sources: [{ titre: 'GW150914 (Wikipédia)', url: 'https://fr.wikipedia.org/wiki/GW150914' }],
     nettete: null,
@@ -221,10 +212,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: "La couche d'ozone commence à guérir",
     annee: 2016,
     salle: 'planete',
-    accroche:
-      "En renonçant ensemble à certains gaz, les pays du monde ont permis au trou de la couche d'ozone de se résorber peu à peu.",
+    accroche: "Les pays renoncent ensemble à certains gaz, et le trou de la couche d'ozone se résorbe peu à peu.",
     notice:
-      "Haut dans le ciel, la couche d'ozone filtre une partie dangereuse des rayons du Soleil. Au milieu des années 1980, on constate qu'elle s'amincit fortement au-dessus de l'Antarctique, à cause de gaz appelés CFC, utilisés alors dans les réfrigérateurs et les aérosols.\n\nEn 1987, presque tous les pays signent le protocole de Montréal pour bannir ces gaz. Le 30 juin 2016, une équipe menée par la chimiste Susan Solomon publie dans la revue Science les premiers signes de guérison : en septembre, le trou a rétréci de plus de 4 millions de kilomètres carrés depuis 2000.\n\n« Nous voyons la planète répondre », résume-t-elle. Si aucune grande éruption volcanique ne vient perturber cette lente guérison, le trou devrait se refermer vers le milieu du siècle.",
+      "La couche d'ozone filtre une partie dangereuse des rayons du Soleil. Au milieu des années 1980, elle s'amincit fortement au-dessus de l'Antarctique. En cause : des gaz appelés CFC, utilisés dans les réfrigérateurs et les aérosols.\n\nEn 1987, presque tous les pays signent le protocole de Montréal pour bannir ces gaz. Le 30 juin 2016, l'équipe de la chimiste Susan Solomon publie les premiers signes de guérison. Le trou de septembre a rétréci de plus de 4 millions de kilomètres carrés depuis 2000.",
     lectureFacile:
       "La couche d'ozone protège la Terre des rayons du Soleil. Des gaz l'avaient abîmée. Les pays ont interdit ces gaz, et elle se répare.",
     qui: "Les pays du protocole de Montréal et l'équipe de Susan Solomon",
@@ -232,7 +222,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['climat', 'atmosphère', 'ozone', 'planète', 'pollution'],
+    motsCles: ['climat', 'atmosphère', 'ozone', 'planète', 'pollution', 'soleil'],
     icone: 'Sun',
     sources: [
       {
@@ -251,18 +241,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: "La première image d'un trou noir",
     annee: 2019,
     salle: 'ciel',
-    accroche:
-      "Huit radiotélescopes répartis sur la planète ont travaillé ensemble comme un seul télescope, grand comme la Terre.",
+    accroche: 'Huit radiotélescopes sur la planète travaillent ensemble comme un seul télescope, grand comme la Terre.',
     notice:
-      "Le 10 avril 2019, une image fait le tour du monde : un anneau lumineux, coloré en orange, autour d'une tache sombre. C'est le trou noir géant situé au cœur de la galaxie Messier 87, à quelque 55 millions d'années-lumière de nous. Sa masse équivaut à 6,5 milliards de fois celle du Soleil.\n\nAucun télescope seul n'aurait pu la prendre. En 2017, huit radiotélescopes répartis sur la planète observent ensemble la même région du ciel. Leurs données, combinées, forment un télescope virtuel de la taille de la Terre. Plus de 200 chercheurs ont participé à cet exploit, au sein de la collaboration Event Horizon Telescope.\n\nCe que l'on voit n'est pas le trou noir lui-même, qui n'émet aucune lumière, mais la matière brûlante qui tourne autour de lui.",
+      "Le 10 avril 2019, une image fait le tour du monde : un anneau orange autour d'une tache sombre. C'est le trou noir géant au cœur de la galaxie Messier 87, à environ 55 millions d'années-lumière. Sa masse vaut 6,5 milliards de fois celle du Soleil.\n\nEn 2017, huit radiotélescopes observent ensemble la même zone du ciel. Leurs données forment un télescope virtuel de la taille de la Terre. Plus de 200 chercheurs y ont pris part. On ne voit pas le trou noir, mais la matière brûlante qui tourne autour.",
     lectureFacile:
-      "Un trou noir est un objet de l'espace qui avale même la lumière. En 2019, des savants montrent sa première photo. On voit un anneau de lumière autour d'une tache noire.",
+      "Un trou noir avale même la lumière. En 2019, des savants montrent sa première photo. On voit un anneau de lumière autour d'une tache noire.",
     qui: 'La collaboration Event Horizon Telescope',
     dureeMin: 7,
     enfants: true,
     audioDescription: true,
     tactile: true,
-    motsCles: ['espace', 'trou noir', 'astronomie', 'télescope', 'univers'],
+    motsCles: ['espace', 'trou noir', 'astronomie', 'télescope', 'univers', 'photo'],
     icone: 'Telescope',
     sources: [
       {
@@ -275,13 +264,12 @@ export const OEUVRES: Oeuvre[] = [
   },
   {
     id: 'afrique-sans-polio',
-    titre: "L'Afrique libérée de la poliomyélite sauvage",
+    titre: "L'Afrique libérée de la polio sauvage",
     annee: 2020,
     salle: 'corps',
-    accroche:
-      "En 1996, la polio paralysait environ 75 000 enfants par an en Afrique. En 2020, le virus sauvage y a disparu.",
+    accroche: 'En 1996, la polio paralysait environ 75 000 enfants par an en Afrique, et en 2020 le virus sauvage a disparu.',
     notice:
-      "La poliomyélite est causée par un virus qui peut paralyser à vie, surtout les jeunes enfants. En 1996, elle paralysait encore environ 75 000 enfants chaque année sur le continent africain. Cette année-là, Nelson Mandela lance, avec le soutien du Rotary, une grande campagne pour chasser la polio d'Afrique.\n\nPendant plus de vingt ans, des vaccinateurs vont de village en village, certains au péril de leur vie. Le dernier cas dû au virus sauvage est détecté au Nigeria en 2016. Le 25 août 2020, après quatre années sans aucun cas, une commission indépendante certifie que les 47 pays de la région africaine de l'OMS en sont libérés.\n\nLe combat n'est pas terminé : d'autres formes du virus circulent encore. Mais c'est une immense victoire de la vaccination.",
+      "La poliomyélite est due à un virus qui peut paralyser à vie, surtout les jeunes enfants. En 1996, Nelson Mandela lance, avec le Rotary, une grande campagne pour la chasser d'Afrique.\n\nPendant plus de vingt ans, des vaccinateurs vont de village en village, parfois au péril de leur vie. Le dernier cas dû au virus sauvage est détecté au Nigeria en 2016. Le 25 août 2020, une commission indépendante certifie que les 47 pays de la région africaine de l'OMS en sont libérés. D'autres formes du virus circulent encore.",
     lectureFacile:
       "La polio est une maladie qui peut empêcher de marcher. Grâce aux vaccins, elle a disparu d'Afrique en 2020. Beaucoup de soignants ont vacciné les enfants.",
     qui: "Les vaccinateurs africains, l'OMS et le Rotary",
@@ -289,7 +277,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['santé', 'vaccin', 'afrique', 'enfants', 'maladie'],
+    motsCles: ['santé', 'vaccin', 'afrique', 'enfants', 'maladie', 'polio'],
     icone: 'Syringe',
     sources: [
       {
@@ -304,18 +292,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Un premier vaccin contre le paludisme',
     annee: 2021,
     salle: 'corps',
-    accroche:
-      "Le 6 octobre 2021, l'OMS recommande pour la première fois un vaccin contre le paludisme pour les jeunes enfants.",
+    accroche: "Le 6 octobre 2021, l'OMS recommande pour la première fois un vaccin contre le paludisme pour les enfants.",
     notice:
-      "Le paludisme est transmis par la piqûre de certains moustiques. En 2021, il tue chaque année plus de 260 000 enfants africains de moins de cinq ans. Pendant longtemps, aucun vaccin contre ce parasite n'était recommandé à grande échelle.\n\nLe 6 octobre 2021, l'Organisation mondiale de la santé recommande d'utiliser largement le vaccin RTS,S chez les enfants d'Afrique subsaharienne et des autres régions très exposées. Elle s'appuie sur un programme pilote mené depuis 2019 au Ghana, au Kenya et au Malawi, qui a déjà touché plus de 900 000 enfants. Le vaccin se donne en quatre doses, à partir de cinq mois.\n\nIl ne protège pas totalement : il réduit d'environ 30 % les formes graves. Mais ajouté aux moustiquaires et aux traitements, il pourrait sauver des dizaines de milliers de jeunes vies chaque année.",
+      "Le paludisme est transmis par certains moustiques. En 2021, il tue chaque année plus de 260 000 enfants africains de moins de cinq ans. Aucun vaccin n'était recommandé à grande échelle.\n\nLe 6 octobre 2021, l'OMS recommande le vaccin RTS,S pour les enfants d'Afrique subsaharienne et des autres régions très exposées. Un programme pilote au Ghana, au Kenya et au Malawi a déjà touché plus de 900 000 enfants. Le vaccin se donne en quatre doses, dès cinq mois. Il réduit d'environ 30 % les formes graves.",
     lectureFacile:
       "Le paludisme est une maladie donnée par des moustiques. Elle touche beaucoup d'enfants en Afrique. En 2021, un vaccin est enfin recommandé pour les protéger.",
-    qui: "L'OMS, les chercheurs et les soignants du Ghana, du Kenya et du Malawi",
+    qui: "L'OMS et des équipes du Ghana, du Kenya et du Malawi",
     dureeMin: 6,
     enfants: false,
     audioDescription: true,
     tactile: false,
-    motsCles: ['santé', 'vaccin', 'paludisme', 'afrique', 'enfants'],
+    motsCles: ['santé', 'vaccin', 'paludisme', 'afrique', 'enfants', 'moustique'],
     icone: 'Shield',
     sources: [
       {
@@ -330,10 +317,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Un traité pour protéger la haute mer',
     annee: 2023,
     salle: 'planete',
-    accroche:
-      "Les deux tiers de l'océan n'appartiennent à aucun pays. En 2023, le monde adopte un traité pour y protéger la vie marine.",
+    accroche: "Les deux tiers de l'océan n'appartiennent à aucun pays, et un traité de 2023 y protège la vie marine.",
     notice:
-      "Au-delà des eaux placées sous l'autorité de chaque pays commence la haute mer. Elle couvre les deux tiers de l'océan et près de la moitié de la surface du globe. Aucun État n'y possède de droits souverains, et jusque-là, aucun cadre commun ne permettait d'y créer des aires marines protégées.\n\nLe 19 juin 2023, au siège des Nations unies à New York, les pays adoptent un accord pour y préserver la biodiversité. Il permet de créer des aires marines protégées en haute mer, impose des études d'impact avant les activités risquées et prévoit un partage équitable des bénéfices tirés des ressources génétiques marines.\n\nLe 19 septembre 2025, le seuil de 60 ratifications est atteint. Le traité entre en vigueur le 17 janvier 2026 : une étape vers l'objectif de protéger 30 % de l'océan d'ici 2030.",
+      "La haute mer commence au-delà des eaux de chaque pays. Elle couvre les deux tiers de l'océan. Aucun État n'y a de droits souverains, et rien ne permettait d'y créer des aires marines protégées.\n\nLe 19 juin 2023, à l'ONU à New York, les pays adoptent un accord pour y protéger la biodiversité. Il permet ces aires protégées et impose des études d'impact. Le seuil de 60 ratifications est atteint le 19 septembre 2025. Le traité entre en vigueur le 17 janvier 2026.",
     lectureFacile:
       "La haute mer est la partie de l'océan loin des côtes. Elle n'appartient à aucun pays. Depuis 2026, un traité aide à protéger les animaux et les plantes qui y vivent.",
     qui: 'Les États membres des Nations unies',
@@ -341,7 +327,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: false,
     audioDescription: false,
     tactile: false,
-    motsCles: ['océan', 'biodiversité', 'mer', 'planète', 'protection'],
+    motsCles: ['océan', 'biodiversité', 'mer', 'planète', 'protection', 'poissons'],
     icone: 'Waves',
     sources: [
       {
@@ -355,25 +341,22 @@ export const OEUVRES: Oeuvre[] = [
     ],
     nettete: null,
   },
-
-  // Souvenirs du futur (fiction): 2027 to 2046.
   {
     id: 'bibliotheque-des-voix',
     titre: 'La bibliothèque des voix',
     annee: 2027,
     salle: 'savoirs',
-    accroche:
-      "Des locuteurs de langues menacées enregistrent leurs mots, leurs chants et leurs histoires dans une archive ouverte à tous.",
+    accroche: 'Des locuteurs de langues menacées enregistrent leurs mots, leurs chants et leurs histoires pour tous.',
     notice:
-      "Ce souvenir-là est encore net. En 2027, des linguistes, des écoles et des milliers de locuteurs de langues rares ouvrent ensemble « la bibliothèque des voix », une archive libre et gratuite. Une grand-mère y raconte un conte, un pêcheur y nomme les vents, des enfants y chantent une comptine que personne n'avait jamais écrite.\n\nChaque enregistrement est accompagné d'une transcription, d'une traduction et du consentement de la personne qui parle. Les communautés restent maîtresses de leurs voix : ce sont elles qui décident de ce qui est partagé.\n\nOn se souvient surtout d'un effet inattendu : dans plusieurs villages, des adolescents se sont remis à parler la langue de leurs grands-parents, pour pouvoir, eux aussi, ajouter leur voix.",
+      "Ce souvenir est encore net. En 2027, des linguistes, des écoles et des milliers de locuteurs de langues rares ouvrent une archive libre et gratuite. Une grand-mère y raconte un conte, un pêcheur y nomme les vents.\n\nChaque enregistrement a sa transcription, sa traduction et l'accord de la personne qui parle. Les communautés décident de ce qui est partagé. Effet inattendu : dans plusieurs villages, des adolescents se remettent à parler la langue de leurs grands-parents, pour ajouter leur voix.",
     lectureFacile:
-      "Certaines langues sont parlées par très peu de personnes. En 2027, des gens enregistrent leurs mots et leurs chansons. Tout le monde peut les écouter gratuitement.",
+      "Certaines langues sont parlées par très peu de gens. En 2027, ces gens enregistrent leurs mots et leurs chansons. Tout le monde peut les écouter gratuitement.",
     qui: 'Des linguistes, des écoles et des locuteurs de langues rares',
     dureeMin: 6,
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['langues', 'culture', 'patrimoine', 'numérique', 'science ouverte'],
+    motsCles: ['langues', 'culture', 'patrimoine', 'numérique', 'science ouverte', 'chansons'],
     icone: 'Ear',
     sources: [],
     nettete: 90,
@@ -383,39 +366,37 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Le ciment qui avale le carbone',
     annee: 2029,
     salle: 'planete',
-    accroche:
-      "Un mélange raté donne un ciment qui absorbe du CO2 en durcissant. Ses inventeurs publient la recette librement.",
+    accroche: 'Un mélange raté donne un ciment qui absorbe du CO2 en durcissant, et la recette est libre.',
     notice:
-      "Dans nos souvenirs, tout commence par une erreur de dosage. Une équipe d'ingénieurs et d'artisans maçons teste un liant fait d'argiles cuites à basse température et de gravats recyclés. Le mélange raté durcit trop lentement, mais en l'analysant, on découvre qu'il absorbe du dioxyde de carbone pendant toute sa prise.\n\nAprès deux ans d'essais, le « ciment buvard » est au point. Ses inventeurs choisissent de ne pas déposer de brevet : la recette est publiée librement, et les cimenteries du monde entier peuvent l'adopter.\n\nRestent en mémoire les premiers ponts et les premières écoles construits avec. Le ciment, longtemps l'un des grands responsables des émissions de gaz à effet de serre, devient peu à peu un piège à carbone.",
+      "Dans nos souvenirs, tout part d'une erreur de dosage. Des ingénieurs et des maçons testent un liant fait d'argiles cuites à basse température et de gravats recyclés. Le mélange durcit trop lentement. Mais il absorbe du dioxyde de carbone pendant sa prise.\n\nAprès deux ans d'essais, ce ciment buvard est au point. Ses inventeurs ne déposent pas de brevet : toutes les cimenteries du monde peuvent l'utiliser. On se souvient des premiers ponts et des premières écoles construits avec.",
     lectureFacile:
-      "Le ciment sert à construire les maisons. Avant, le fabriquer polluait beaucoup l'air. En 2029, on invente un ciment qui retient un gaz polluant en séchant.",
-    qui: "Des ingénieurs, des artisans maçons et une erreur de dosage",
+      "Le ciment sert à construire les maisons. Avant, le fabriquer polluait beaucoup. En 2029, on invente un ciment qui retient un gaz polluant en séchant.",
+    qui: 'Des ingénieurs, des maçons et une erreur de dosage',
     dureeMin: 3,
     enfants: false,
     audioDescription: false,
     tactile: true,
-    motsCles: ['climat', 'construction', 'carbone', 'hasard', 'industrie'],
+    motsCles: ['climat', 'construction', 'carbone', 'hasard', 'industrie', 'ciment', 'co2'],
     icone: 'Building2',
     sources: [],
     nettete: 82,
   },
   {
     id: 'recifs-reensemences',
-    titre: 'Les récifs coralliens réensemencés',
+    titre: 'Les récifs de corail replantés',
     annee: 2031,
     salle: 'planete',
-    accroche:
-      "Des biologistes, des pêcheurs et des plongeurs bénévoles replantent des coraux capables de supporter la chaleur.",
+    accroche: 'Biologistes, pêcheurs et plongeurs bénévoles replantent des coraux qui supportent mieux la chaleur.',
     notice:
-      "On se rappelle les premières images : des fonds blanchis, puis, quelques années plus tard, les mêmes rochers couverts de coraux colorés et de poissons. Entre-temps, des nurseries flottantes ont élevé des milliards de larves issues des colonies qui avaient le mieux résisté aux vagues de chaleur.\n\nCe réensemencement à grande échelle est né d'une alliance inattendue. Les biologistes apportent la méthode, les pêcheurs connaissent chaque récif, et des clubs de plongée bénévoles relâchent les larves au bon moment, les nuits de pleine lune.\n\nLes récifs ne sont pas sauvés pour autant : rien ne remplace la baisse des émissions. Mais ces coraux ont gagné du temps, et bien des villages côtiers ont retrouvé leurs poissons.",
+      "On se rappelle les images : des fonds blanchis, puis, des années plus tard, les mêmes rochers couverts de coraux et de poissons. Entre-temps, des nurseries flottantes ont élevé des milliards de larves, issues des coraux qui avaient le mieux résisté à la chaleur.\n\nLes biologistes apportent la méthode. Les pêcheurs connaissent chaque récif. Des plongeurs bénévoles relâchent les larves les nuits de pleine lune. Les récifs ne sont pas sauvés pour autant : rien ne remplace la baisse des émissions.",
     lectureFacile:
       "Les coraux sont des animaux de la mer. La chaleur les rendait malades. Des plongeurs et des pêcheurs ont replanté des coraux plus solides.",
-    qui: 'Des biologistes marins, des pêcheurs et des clubs de plongée',
+    qui: 'Des biologistes, des pêcheurs et des plongeurs',
     dureeMin: 6,
     enfants: true,
     audioDescription: true,
     tactile: true,
-    motsCles: ['océan', 'biodiversité', 'corail', 'climat', 'mer'],
+    motsCles: ['océan', 'biodiversité', 'corail', 'climat', 'mer', 'plongée', 'poissons'],
     icone: 'Fish',
     sources: [],
     nettete: 74,
@@ -425,31 +406,29 @@ export const OEUVRES: Oeuvre[] = [
     titre: "L'antibiotique de la cour d'école",
     annee: 2032,
     salle: 'corps',
-    accroche:
-      "Une classe de CM1 prélève un peu de terre sous un marronnier. On y trouve une arme contre les bactéries résistantes.",
+    accroche: 'De la terre ramassée par une classe de CM1 cache une arme contre les bactéries résistantes.',
     notice:
-      "Ce souvenir fait encore sourire. Dans un programme de science participative, des écoles envoient des échantillons de terre à des laboratoires qui cherchent des microbes capables de produire de nouveaux antibiotiques. L'un d'eux vient d'une cour d'école, sous un vieux marronnier.\n\nLa bactérie qu'il contient fabrique une molécule inconnue, efficace contre plusieurs bactéries devenues résistantes aux médicaments habituels. Il faudra encore des années d'essais pour en faire un traitement sûr. Les élèves, devenus adolescents, seront invités à la présentation des premiers résultats.\n\nIl nous reste surtout la phrase de leur maîtresse : la prochaine grande découverte est peut-être sous nos pieds, à condition que quelqu'un se baisse pour la ramasser.",
+      "Ce souvenir fait encore sourire. Des écoles envoient de la terre à des laboratoires qui cherchent des microbes capables de faire de nouveaux antibiotiques. Un échantillon vient d'une cour d'école, sous un vieux marronnier.\n\nSa bactérie fabrique une molécule inconnue. Elle agit contre plusieurs bactéries devenues résistantes aux médicaments. Il faudra des années d'essais pour en faire un traitement sûr. On garde la phrase de la maîtresse : la prochaine découverte est peut-être sous nos pieds.",
     lectureFacile:
       "Des élèves ramassent de la terre dans leur cour. Des savants y trouvent un microbe utile. Il aide à fabriquer un nouveau médicament.",
-    qui: 'Une classe de CM1 et un laboratoire de microbiologie',
+    qui: 'Une classe de CM1 et un laboratoire',
     dureeMin: 5,
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['santé', 'médicament', 'enfants', 'école', 'science participative', 'hasard'],
+    motsCles: ['santé', 'médicament', 'enfants', 'école', 'science participative', 'hasard', 'microbe'],
     icone: 'Microscope',
     sources: [],
     nettete: 70,
   },
   {
     id: 'traducteur-langues-signees',
-    titre: 'Le traducteur qui comprend les langues des signes',
+    titre: 'Le traducteur des langues des signes',
     annee: 2033,
     salle: 'solidarite',
-    accroche:
-      "Un petit appareil, sans connexion, traduit la parole et les langues des signes dans les deux sens.",
+    accroche: 'Un petit appareil sans connexion traduit la parole et les langues des signes, dans les deux sens.',
     notice:
-      "On revoit encore l'appareil, qui tient dans la paume. Sa caméra lit les gestes, les expressions du visage et les mouvements du corps, qui font partie de la grammaire des langues des signes. Il les traduit en voix ou en texte, et transforme la parole en signes animés à l'écran. Il fonctionne sans Internet, partout, même au fond d'une vallée.\n\nIl a été conçu avec les communautés sourdes, et pas seulement pour elles. Des signeuses et des signeurs de dizaines de pays ont filmé leurs gestes et vérifié chaque traduction, en gardant leurs variantes régionales.\n\nUne scène toute simple nous est restée : une boulangère et un client sourd qui parlent enfin d'autre chose que du prix de la baguette.",
+      "On revoit l'appareil, qui tient dans la main. Sa caméra lit les gestes, le visage et les mouvements du corps. Il les traduit en voix ou en texte, et la parole en signes animés. Il marche sans Internet.\n\nIl a été conçu avec les communautés sourdes. Des signeurs de dizaines de pays ont filmé leurs gestes et vérifié chaque traduction. Il nous reste une scène : une boulangère et un client sourd qui parlent enfin d'autre chose que du prix de la baguette.",
     lectureFacile:
       "Beaucoup de personnes sourdes parlent avec les mains. En 2033, un petit appareil traduit ces gestes en mots. Il traduit aussi les mots en gestes.",
     qui: 'Des communautés sourdes, des interprètes et des linguistes',
@@ -457,7 +436,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['accessibilité', 'langue des signes', 'surdité', 'traduction', 'inclusion'],
+    motsCles: ['accessibilité', 'langue des signes', 'surdité', 'traduction', 'inclusion', 'sourd'],
     icone: 'Hand',
     sources: [],
     nettete: 66,
@@ -467,10 +446,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Le premier village de recherche sur la Lune',
     annee: 2034,
     salle: 'ciel',
-    accroche:
-      "Une petite équipe internationale s'installe pour plusieurs mois près du pôle Sud de la Lune.",
+    accroche: 'Une petite équipe internationale vit plusieurs mois près du pôle Sud de la Lune.',
     notice:
-      "Ce qui revient d'abord, ce sont les dômes gris, recouverts de poussière lunaire pour protéger leurs habitants des rayonnements. Près du pôle Sud de la Lune, là où des cratères gardent de la glace dans une ombre éternelle, une petite équipe internationale s'installe pour plusieurs mois.\n\nLe village sert de laboratoire : on y apprend à tirer de l'eau de la glace, à cultiver des salades sous lumière artificielle, à réparer les outils avec une imprimante 3D. Plus loin, sur la face cachée, un radiotélescope écoute le ciel, à l'abri du bruit radio de la Terre.\n\nLe souvenir le plus tenace reste pourtant modeste : chaque dimanche, l'équipe répondait en direct aux questions des écoles, dans toutes les langues de ses membres.",
+      "On revoit d'abord des dômes gris, couverts de poussière lunaire contre les rayonnements. Près du pôle Sud de la Lune, des cratères gardent de la glace dans l'ombre. Une petite équipe internationale s'y installe pour plusieurs mois.\n\nOn y apprend à tirer de l'eau de la glace, à cultiver des salades sous lumière artificielle, à réparer les outils avec une imprimante 3D. Chaque dimanche, l'équipe répond en direct aux questions des écoles.",
     lectureFacile:
       "En 2034, des savants vivent sur la Lune pendant plusieurs mois. Ils habitent dans des maisons rondes. Ils apprennent à faire pousser des plantes.",
     qui: "Une équipe internationale d'astronautes et de scientifiques",
@@ -478,7 +456,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: true,
     audioDescription: false,
     tactile: false,
-    motsCles: ['espace', 'lune', 'exploration', 'astronautes', 'enfants'],
+    motsCles: ['espace', 'lune', 'exploration', 'astronautes', 'enfants', 'fusée'],
     icone: 'Moon',
     sources: [],
     nettete: 62,
@@ -488,18 +466,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Un vaccin contre toutes les grippes',
     annee: 2036,
     salle: 'corps',
-    accroche:
-      "Une seule injection tous les dix ans remplace le vaccin qu'il fallait refaire chaque hiver.",
+    accroche: "Une injection tous les dix ans remplace le vaccin qu'il fallait refaire chaque hiver.",
     notice:
-      "Si la mémoire est bonne, l'annonce tombe un matin d'automne. Après des années d'essais, un vaccin protège contre presque toutes les souches de grippe connues, y compris celles qui passent des oiseaux ou des porcs à l'humain.\n\nL'astuce consiste à viser les parties du virus qui ne changent presque jamais, plutôt que celles qui se transforment d'une saison à l'autre. Une injection tous les dix ans suffit. Le vaccin se conserve sans réfrigérateur, ce qui permet de l'acheminer jusque dans les régions les plus isolées.\n\nOn se souvient des couloirs d'hôpitaux moins encombrés l'hiver suivant, et d'une crainte qui s'éloigne : celle d'une pandémie de grippe que personne n'aurait vue venir.",
+      "Si la mémoire est bonne, l'annonce tombe un matin d'automne. Un vaccin protège contre presque toutes les grippes connues, même celles qui passent des oiseaux ou des porcs à l'humain.\n\nIl vise les parties du virus qui ne changent presque jamais. Une injection tous les dix ans suffit. Il se garde sans réfrigérateur, donc il arrive jusque dans les régions isolées. On se souvient d'hôpitaux moins encombrés l'hiver suivant.",
     lectureFacile:
       "Le virus de la grippe change chaque année. Avant, il fallait un nouveau vaccin chaque hiver. En 2036, un seul vaccin protège pendant dix ans.",
-    qui: 'Des équipes de recherche publiques de plusieurs continents',
+    qui: 'Des équipes publiques de plusieurs continents',
     dureeMin: 4,
     enfants: false,
     audioDescription: false,
     tactile: false,
-    motsCles: ['santé', 'vaccin', 'grippe', 'médecine', 'pandémie'],
+    motsCles: ['santé', 'vaccin', 'grippe', 'médecine', 'pandémie', 'virus'],
     icone: 'HeartPulse',
     sources: [],
     nettete: 54,
@@ -509,10 +486,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: "Le bug de l'an 2038 n'a pas eu lieu",
     annee: 2038,
     salle: 'savoirs',
-    accroche:
-      "Le 19 janvier 2038, des millions d'horloges informatiques risquaient de revenir en 1901. Il ne s'est rien passé.",
+    accroche: "En 2038, des millions d'horloges d'ordinateur risquaient de revenir en 1901, et rien ne s'est passé.",
     notice:
-      "Beaucoup d'anciens systèmes comptaient le temps en secondes écoulées depuis le 1er janvier 1970, dans une case de 32 bits. Cette case déborde le 19 janvier 2038, juste après 3 h 14 min 7 s en temps universel : les horloges risquaient alors de revenir brusquement en 1901.\n\nDans nos souvenirs, la parade est venue de bénévoles. Pendant des années, des étudiants, des informaticiens retraités et des passionnés de logiciel libre ont fouillé du vieux code, dans des distributeurs, des ascenseurs ou des feux tricolores, et proposé des correctifs. Certains racontent que tout a commencé lors d'une nuit de programmation étudiante.\n\nLe soir venu, nous étions nombreux à fixer une horloge. Il ne s'est rien passé, et c'était exactement le but.",
+      "Beaucoup de vieux systèmes comptaient les secondes depuis le 1er janvier 1970, dans une case de 32 bits. Cette case déborde le 19 janvier 2038, juste après 3 h 14 min 7 s en temps universel. Les horloges risquaient de revenir en 1901.\n\nDans nos souvenirs, des bénévoles ont réglé le problème. Pendant des années, ils ont fouillé le vieux code des distributeurs, des ascenseurs et des feux tricolores, et l'ont corrigé. Le soir venu, il ne s'est rien passé. C'était le but.",
     lectureFacile:
       "Les ordinateurs comptent le temps avec des nombres. En 2038, certains nombres devenaient trop grands. Des bénévoles ont tout réparé à temps.",
     qui: 'Des milliers de bénévoles du logiciel libre',
@@ -520,7 +496,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: false,
     audioDescription: false,
     tactile: false,
-    motsCles: ['informatique', 'numérique', 'logiciel libre', 'bénévoles', 'temps'],
+    motsCles: ['informatique', 'numérique', 'logiciel libre', 'bénévoles', 'temps', 'ordinateur', 'bug'],
     icone: 'Clock',
     sources: [],
     nettete: 47,
@@ -530,18 +506,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: "De l'eau douce tirée de la mer par le soleil",
     annee: 2040,
     salle: 'solidarite',
-    accroche:
-      "Un dessalinisateur solaire, simple à fabriquer et à réparer, fournit de l'eau potable à des villages entiers.",
+    accroche: "Un dessalinisateur solaire, simple à fabriquer et à réparer, donne de l'eau potable à des villages entiers.",
     notice:
-      "Les détails s'estompent, mais on revoit l'atelier : une plombière à la retraite et les élèves d'un lycée professionnel bricolent un distillateur solaire avec des tôles recyclées, du verre et une mèche de tissu qui fait monter l'eau de mer. Le soleil chauffe, l'eau s'évapore, le sel reste.\n\nLeur idée tient en un mot : réparable. Pas d'électronique fragile, pas de pièce introuvable. Chaque module donne chaque jour l'eau potable de plusieurs familles, et le plan, distribué gratuitement, se construit avec des outils ordinaires.\n\nCe dont on se souvient le mieux, ce sont les coopératives de villages côtiers qui l'ont adopté, puis amélioré à leur tour. La version de 2046 ne ressemble plus du tout à celle de l'atelier, et c'est tant mieux.",
+      "Les détails s'effacent, mais on revoit l'atelier. Une plombière à la retraite et des élèves d'un lycée professionnel construisent un distillateur solaire avec des tôles recyclées, du verre et du tissu. Le soleil chauffe l'eau de mer, l'eau s'évapore, le sel reste.\n\nPas d'électronique fragile, pas de pièce introuvable. Chaque module donne chaque jour l'eau potable de plusieurs familles. Le plan est gratuit. Des coopératives de villages côtiers l'ont adopté, puis amélioré à leur tour.",
     lectureFacile:
       "L'eau de mer est trop salée pour être bue. Une machine simple utilise le soleil pour enlever le sel. Les villages peuvent la fabriquer et la réparer eux-mêmes.",
-    qui: 'Une plombière retraitée, un lycée professionnel et des coopératives de villages',
+    qui: 'Une plombière retraitée, des lycéens et des villages',
     dureeMin: 5,
     enfants: true,
     audioDescription: false,
     tactile: true,
-    motsCles: ['eau', 'énergie solaire', 'invention', 'village', 'solidarité'],
+    motsCles: ['eau', 'énergie solaire', 'invention', 'village', 'solidarité', 'soleil', 'mer'],
     icone: 'Droplets',
     sources: [],
     nettete: 39,
@@ -551,18 +526,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: "L'exosquelette souple, remboursé",
     annee: 2042,
     salle: 'solidarite',
-    accroche:
-      "Un vêtement motorisé aide à marcher, et la Sécurité sociale le rembourse comme n'importe quelle aide à la mobilité.",
+    accroche: 'Un vêtement motorisé aide à marcher, et la Sécurité sociale le rembourse comme une aide ordinaire.',
     notice:
-      "Notre souvenir est déjà flou, mais il tient à un geste : enfiler un exosquelette comme on enfile un pantalon. Plus de cadre métallique, mais un tissu renforcé, de fins câbles et de petits moteurs qui soutiennent la hanche et le genou quand les muscles fatiguent.\n\nIl a été conçu avec des personnes âgées, des personnes ayant eu un AVC ou vivant avec une maladie neuromusculaire, qui ont testé chaque prototype. Des ateliers de couture solidaires assemblent les modèles et les ajustent à chaque corps.\n\nL'essentiel arrive en 2042 : la Sécurité sociale le rembourse. Ce qui était un objet de démonstration devient une aide ordinaire, que l'on porte pour aller au marché ou monter voir ses petits-enfants.",
+      "Notre souvenir est déjà flou. On enfile cet exosquelette comme un pantalon. Pas de cadre en métal : un tissu renforcé, de fins câbles et de petits moteurs qui soutiennent la hanche et le genou.\n\nDes personnes âgées, des personnes ayant eu un AVC ou vivant avec une maladie neuromusculaire ont testé chaque prototype. Des ateliers de couture solidaires les ajustent à chaque corps. En 2042, la Sécurité sociale le rembourse. On le porte pour aller au marché.",
     lectureFacile:
-      "Un exosquelette est un vêtement qui aide à marcher. Il a de petits moteurs. Depuis 2042, il est remboursé pour les personnes qui en ont besoin.",
-    qui: 'Des patients, des chercheurs et des ateliers de couture solidaires',
+      "Un exosquelette est un vêtement qui aide à marcher. Il a de petits moteurs. Depuis 2042, il est remboursé pour ceux qui en ont besoin.",
+    qui: 'Des patients, des chercheurs et des ateliers de couture',
     dureeMin: 6,
     enfants: false,
     audioDescription: true,
     tactile: true,
-    motsCles: ['accessibilité', 'handicap', 'santé', 'marche', 'inclusion'],
+    motsCles: ['accessibilité', 'handicap', 'santé', 'marche', 'inclusion', 'robot'],
     icone: 'Accessibility',
     sources: [],
     nettete: 31,
@@ -572,10 +546,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Le linéaire A enfin lu',
     annee: 2043,
     salle: 'savoirs',
-    accroche:
-      "Une tablette bilingue trouvée par hasard permet de lire l'écriture des Minoens, muette depuis plus de 3 000 ans.",
+    accroche: "Une tablette trouvée par hasard rend lisible l'écriture des Minoens, muette depuis plus de 3 000 ans.",
     notice:
-      "Le linéaire A est l'écriture de la Crète minoenne, il y a environ 3 500 ans. On savait lire à voix haute certains de ses signes, mais personne ne comprenait la langue. D'après ce qu'il nous en reste, la clé apparaît lors de travaux pour agrandir une école : une tablette portant le même texte en linéaire A et en linéaire B, une écriture déjà déchiffrée.\n\nLes photos de la tablette sont publiées en ligne le jour même. Pendant des mois, archéologues, linguistes et milliers d'amateurs comparent toutes les inscriptions connues sur un forum ouvert.\n\nNous avons oublié bien des détails, mais pas les premiers mots traduits : une liste d'offrandes, de l'huile, du vin, et le nom d'une déesse. Rien d'extraordinaire, simplement des gens d'autrefois qui se remettent à parler.",
+      "Le linéaire A est l'écriture de la Crète minoenne, il y a environ 3 500 ans. Personne ne comprenait cette langue. D'après nos souvenirs, la clé apparaît lors de travaux dans une école : une tablette avec le même texte en linéaire A et en linéaire B, déjà déchiffré.\n\nLes photos sont publiées en ligne le jour même. Archéologues, linguistes et milliers d'amateurs comparent les inscriptions sur un forum ouvert. Les premiers mots traduits : une liste d'offrandes, de l'huile, du vin et le nom d'une déesse.",
     lectureFacile:
       "Il y a très longtemps, en Crète, des gens écrivaient avec des signes. Personne ne savait plus les lire. En 2043, on comprend enfin ces signes.",
     qui: "Des archéologues, des linguistes et des milliers d'amateurs",
@@ -583,7 +556,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: true,
     audioDescription: true,
     tactile: true,
-    motsCles: ['histoire', 'archéologie', 'écriture', 'langues', 'hasard'],
+    motsCles: ['histoire', 'archéologie', 'écriture', 'langues', 'hasard', 'antiquité'],
     icone: 'BookOpen',
     sources: [],
     nettete: 27,
@@ -593,10 +566,9 @@ export const OEUVRES: Oeuvre[] = [
     titre: 'Un signe de vie sur une autre planète',
     annee: 2044,
     salle: 'ciel',
-    accroche:
-      "Dans l'atmosphère d'une planète lointaine, un mélange de gaz que seule la vie semble pouvoir expliquer.",
+    accroche: "Dans l'air d'une planète lointaine, un mélange de gaz que seule la vie semble pouvoir expliquer.",
     notice:
-      "Ce souvenir s'efface vite, et c'est dommage. On se rappelle une planète rocheuse, un peu plus grande que la Terre, qui tourne autour d'une étoile proche. Un grand télescope spatial y mesure, année après année, de l'oxygène et du méthane en même temps : deux gaz qui se détruisent l'un l'autre et devraient vite disparaître, sauf si quelque chose les renouvelle sans cesse.\n\nLes équipes ont passé des années à chercher une explication sans vie : volcans, chimie de l'étoile, erreur d'instrument. Aucune ne tenait.\n\nPersonne n'a vu de petits êtres verts. Ce sont peut-être de simples tapis de microbes. Mais pour la première fois, l'humanité a eu de sérieuses raisons de penser qu'elle n'était pas seule.",
+      "Ce souvenir s'efface vite. On se rappelle une planète rocheuse, un peu plus grande que la Terre, autour d'une étoile proche. Un grand télescope spatial y mesure de l'oxygène et du méthane en même temps. Ces deux gaz se détruisent l'un l'autre, sauf si quelque chose les renouvelle.\n\nLes équipes ont cherché une explication sans vie : volcans, étoile, erreur d'instrument. Aucune ne tenait. Ce sont peut-être de simples microbes. Mais l'humanité a de sérieuses raisons de penser qu'elle n'est pas seule.",
     lectureFacile:
       "Des savants observent une planète très loin de la Terre. Ils trouvent des gaz souvent fabriqués par des êtres vivants. Il y a peut-être de la vie là-bas.",
     qui: 'Des astronomes du monde entier',
@@ -604,7 +576,7 @@ export const OEUVRES: Oeuvre[] = [
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['espace', 'exoplanète', 'vie', 'astronomie', 'univers'],
+    motsCles: ['espace', 'exoplanète', 'vie', 'astronomie', 'univers', 'extraterrestre', 'planète'],
     icone: 'Sparkles',
     sources: [],
     nettete: 23,
@@ -614,18 +586,17 @@ export const OEUVRES: Oeuvre[] = [
     titre: "La dernière centrale à charbon s'éteint",
     annee: 2046,
     salle: 'planete',
-    accroche:
-      "Un dernier panache de fumée, puis le silence : plus aucune centrale au monde ne brûle de charbon pour faire de l'électricité.",
+    accroche: "Plus aucune centrale au monde ne brûle de charbon pour faire de l'électricité.",
     notice:
-      "De ce souvenir, il ne reste presque rien, alors que c'est le plus récent. On revoit une cheminée, une foule sur un parking, et une ouvrière qui appuie sur un bouton. La dernière centrale à charbon du monde s'arrête.\n\nLe soleil, le vent, l'eau et le stockage avaient pris le relais, centrale après centrale, pendant vingt ans. Les travailleurs n'ont pas été oubliés : ceux de ce site ont été formés pour installer et entretenir les nouvelles énergies, souvent au même endroit.\n\nIl nous semble que la cheminée a été gardée, comme un monument. Peut-être saurez-vous, vous, retrouver la suite de cette histoire. Le temps presse : elle commence dès aujourd'hui.",
+      "Ce souvenir est le plus récent, et pourtant il n'en reste presque rien. On revoit une cheminée, une foule sur un parking, une ouvrière qui appuie sur un bouton. La dernière centrale à charbon du monde s'arrête.\n\nLe soleil, le vent, l'eau et le stockage avaient pris le relais pendant vingt ans. Les travailleurs du site ont été formés aux nouvelles énergies, souvent au même endroit. La suite de cette histoire est à écrire. Elle commence aujourd'hui.",
     lectureFacile:
       "Le charbon pollue beaucoup l'air. En 2046, la dernière usine électrique à charbon ferme. L'électricité vient du soleil, du vent et de l'eau.",
-    qui: "Les travailleurs de l'énergie et les pays du monde entier",
+    qui: "Les travailleurs de l'énergie et les pays du monde",
     dureeMin: 4,
     enfants: true,
     audioDescription: true,
     tactile: false,
-    motsCles: ['énergie', 'climat', 'charbon', 'électricité', 'transition'],
+    motsCles: ['énergie', 'climat', 'charbon', 'électricité', 'transition', 'pollution'],
     icone: 'Factory',
     sources: [],
     nettete: 15,

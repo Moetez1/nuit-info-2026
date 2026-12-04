@@ -1,10 +1,11 @@
-// Deterministic checks applied to every AI answer before it reaches the visitor.
-// The AI proposes; these rules decide what is shown.
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import type { Oeuvre } from '../../data/types'
 import { choisirOeuvresSansIA, conseilAcces, ordreDeVisite } from './sans-ia'
 import type { Confiance, DemandeVisite, EtapeParcours } from './types'
 
-/** Raw answer from the model (already schema-validated). */
 export interface SortieBrute {
   titre: string
   etapes: { oeuvreId: string; pourquoi: string }[]
@@ -27,12 +28,25 @@ export interface SortieVerifiee {
 }
 
 export const MAX_ETAPES = 8
-/** Small tolerance: a 45-minute visit may run to 49 minutes, not more. */
 export const TOLERANCE_DUREE = 1.1
 
 function couper(texte: string, max: number): string {
   const t = texte.replace(/\s+/g, ' ').trim()
   return t.length <= max ? t : t.slice(0, max - 1).trimEnd() + '…'
+}
+
+export function nettoyerTexteIA(texte: string): string {
+  return texte
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/<\/?[a-z_]+>/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function premierePhrase(texte: string): string {
+  const t = nettoyerTexteIA(texte)
+  const m = t.match(/^.+?[.!?…](?=\s|$)/u)
+  return m ? m[0] : t
 }
 
 const ORDRE_CONFIANCE: Confiance[] = ['elevee', 'moyenne', 'faible']
@@ -46,10 +60,9 @@ export function appliquerGardeFous(
   oeuvres: Oeuvre[],
 ): SortieVerifiee {
   const parId = new Map(oeuvres.map((o) => [o.id, o]))
-  const incertitudes = sortie.incertitudes.map((t) => couper(t, 220)).filter(Boolean).slice(0, 3)
+  const incertitudes = sortie.incertitudes.map((t) => couper(nettoyerTexteIA(t), 220)).filter(Boolean).slice(0, 3)
   let confiance = sortie.confiance
 
-  // 1. Only real exhibits, each once. (The JSON schema already restricts ids; this is defence in depth.)
   const vues = new Set<string>()
   let inconnues = 0
   const proposees = sortie.etapes.filter((e) => {
@@ -62,28 +75,26 @@ export function appliquerGardeFous(
     return true
   })
   if (inconnues > 0) {
-    incertitudes.push(`${inconnues} étape(s) proposée(s) par l'IA n'existent pas dans la collection et ont été retirées.`)
+    incertitudes.push(inconnues > 1 ? `${inconnues} étapes proposées par l'IA n'existent pas dans la collection. Elles ont été retirées.` : "Une étape proposée par l'IA n'existe pas dans la collection. Elle a été retirée.")
     confiance = abaisser(confiance, 'faible')
   }
 
   let etapes: EtapeParcours[] = proposees.slice(0, MAX_ETAPES).map((e) => ({
     oeuvreId: e.oeuvreId,
-    pourquoi: couper(e.pourquoi, 240),
+    pourquoi: couper(premierePhrase(e.pourquoi), 200),
     minutes: parId.get(e.oeuvreId)!.dureeMin,
   }))
 
-  // 2. Empty answer: fall back to the rule-based selection so the visitor still gets a visit.
   if (etapes.length === 0) {
     etapes = choisirOeuvresSansIA(demande, oeuvres).map((o) => ({
       oeuvreId: o.id,
-      pourquoi: 'Ajoutée par les règles du musée, faute de proposition de l’IA.',
+      pourquoi: "Ajoutée par les règles du musée, faute de proposition de l'IA.",
       minutes: o.dureeMin,
     }))
     incertitudes.push("L'IA n'a proposé aucune œuvre : le parcours a été complété par les règles du musée.")
     confiance = abaisser(confiance, 'faible')
   }
 
-  // 3. Respect the visitor's time. Durations come from the catalog, never from the AI.
   const limite = Math.floor(demande.duree * TOLERANCE_DUREE)
   let total = etapes.reduce((t, e) => t + e.minutes, 0)
   const avant = total
@@ -95,14 +106,12 @@ export function appliquerGardeFous(
   }
   if (retirees > 0) {
     incertitudes.push(
-      `L'IA proposait ${avant} minutes de visite : ${retirees} étape(s) retirée(s) pour tenir dans vos ${demande.duree} minutes.`,
+      `L'IA proposait ${avant} minutes de visite : ${retirees > 1 ? `${retirees} étapes retirées` : '1 étape retirée'} pour tenir dans vos ${demande.duree} minutes.`,
     )
   }
 
-  // 4. Walkable order: rooms in museum order, no going back.
   etapes.sort((a, b) => ordreDeVisite(parId.get(a.oeuvreId)!, parId.get(b.oeuvreId)!))
 
-  // 5. Check accessibility needs against the catalog.
   if (demande.besoins.includes('malvoyance')) {
     const sansAudio = etapes.filter((e) => !parId.get(e.oeuvreId)!.audioDescription).length
     if (sansAudio > 0) {
@@ -118,13 +127,13 @@ export function appliquerGardeFous(
     }
   }
 
-  const horsCollection = sortie.horsCollection.map((t) => couper(t, 120)).filter(Boolean).slice(0, 3)
+  const horsCollection = sortie.horsCollection.map((t) => couper(nettoyerTexteIA(t), 120)).filter(Boolean).slice(0, 3)
   if (horsCollection.length > 0 || sortie.horsSujet) confiance = abaisser(confiance, 'moyenne')
 
   const conseilIA = sortie.conseil ? couper(sortie.conseil, 300) : null
 
   return {
-    titre: couper(sortie.titre || 'Votre visite', 80),
+    titre: couper(nettoyerTexteIA(sortie.titre) || 'Votre visite', 80),
     etapes,
     dureeTotale: total,
     conseil: conseilIA ?? conseilAcces(demande),

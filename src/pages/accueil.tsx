@@ -1,16 +1,17 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { Fragment, useMemo } from 'react'
 import { useSearch } from 'wouter'
-import { Cartel } from '@/components/cartel'
+import { CarteOeuvre } from '@/components/carte-oeuvre'
 import { PanneauCopilote } from '@/components/copilote/panneau'
-import { FriseHero } from '@/components/frise-hero'
+import { Couloir } from '@/components/couloir/couloir'
 import { PlanMusee } from '@/components/plan-musee'
 import { OEUVRES } from '@/data/oeuvres'
 import { SCENARIOS } from '@/data/scenarios'
 import { ANNEE_PRESENT, estSouvenir } from '@/data/types'
 import { useTitre } from '@/lib/navigation'
-
-const NB_ARCHIVES = OEUVRES.filter((o) => !estSouvenir(o)).length
-const NB_SOUVENIRS = OEUVRES.length - NB_ARCHIVES
 
 export default function Accueil() {
   useTitre(null)
@@ -22,63 +23,45 @@ export default function Accueil() {
 
   return (
     <>
-      <section aria-labelledby="titre-page" className="contenu pt-10 sm:pt-16">
-        <FriseHero />
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-5 lg:col-span-5">
-            <h1 id="titre-page" tabIndex={-1} className="titre-large text-[2.5rem] leading-[1.05] outline-none sm:text-[3.5rem]">
-              Quarante ans de réussites humaines
-            </h1>
-            <div className="max-w-[40ch] space-y-4 text-lg">
-              <p>
-                De 2006 à 2026, {NB_ARCHIVES} archives vérifiées. De 2027 à 2046, {NB_SOUVENIRS} souvenirs du futur,
-                rapportés par des étudiants projetés vingt ans plus loin.
-              </p>
-              <p>
-                Ces souvenirs s'effacent un peu plus chaque jour. Venez les voir pendant qu'ils sont encore nets.
-              </p>
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            {/* Remount with the scenario's values when the jury opens a test scenario. */}
-            <PanneauCopilote key={scenario?.id ?? 'libre'} initial={scenario?.demande} />
-          </div>
-        </div>
-      </section>
+      <Couloir />
 
-      <section id="plan" aria-labelledby="titre-plan" className="contenu mt-24 scroll-mt-24">
-        <h2 id="titre-plan" className="titre-large text-[2rem]">
-          Le plan du musée
-        </h2>
-        <p className="mt-2 mb-6 max-w-prose text-brume">Cinq salles en enfilade, de l'entrée à la sortie.</p>
-        <PlanMusee />
-      </section>
+      <div className="contenu relative z-10 pt-36 sm:pt-52">
+        <PanneauCopilote key={scenario?.id ?? 'libre'} initial={scenario?.demande} />
+      </div>
 
-      <section id="frise" aria-labelledby="titre-frise" className="contenu mt-24 scroll-mt-24">
-        <h2 id="titre-frise" className="titre-large text-[2rem]">
-          La frise, de 2006 à 2046
+      <section id="frise" aria-labelledby="titre-frise" className="contenu mt-44 scroll-mt-24 sm:mt-64">
+        <p className="text-sm tracking-[0.2em] text-texte-2 uppercase">La collection</p>
+        <h2 id="titre-frise" className="titre-large mt-4 text-[2.4rem] leading-none sm:text-[4rem]">
+          Toutes les œuvres
         </h2>
-        <p className="mt-2 mb-8 max-w-prose text-brume">Toutes les œuvres, dans l'ordre du temps.</p>
-        <ol className="space-y-8">
+        <p className="mt-5 max-w-prose text-lg text-texte-2">De 2006 à 2046, dans l'ordre du temps.</p>
+        <ol className="mt-16 grid gap-x-10 gap-y-20 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
           {OEUVRES.map((o, i) => (
             <Fragment key={o.id}>
               {estSouvenir(o) && !estSouvenir(OEUVRES[i - 1] ?? o) && (
-                <li className="py-4">
-                  <div className="flex items-center gap-4 text-klein">
-                    <span className="h-1 flex-1 bg-klein" aria-hidden="true" />
-                    <p className="text-center font-semibold">
-                      Aujourd'hui, {ANNEE_PRESENT}. Au-delà, des souvenirs du futur.
-                    </p>
-                    <span className="h-1 flex-1 bg-klein" aria-hidden="true" />
+                <li className="col-span-full py-6">
+                  <div className="flex items-center gap-6 text-accent">
+                    <span className="h-px flex-1 bg-accent/60" aria-hidden="true" />
+                    <p className="text-center font-semibold">{ANNEE_PRESENT}, aujourd'hui. Après : souvenirs du futur.</p>
+                    <span className="h-px flex-1 border-t border-dashed border-accent/60" aria-hidden="true" />
                   </div>
                 </li>
               )}
               <li>
-                <Cartel oeuvre={o} />
+                <CarteOeuvre oeuvre={o} />
               </li>
             </Fragment>
           ))}
         </ol>
+      </section>
+
+      <section id="plan" aria-labelledby="titre-plan" className="contenu mt-44 scroll-mt-24 sm:mt-64">
+        <p className="text-sm tracking-[0.2em] text-texte-2 uppercase">Le plan</p>
+        <h2 id="titre-plan" className="titre-large mt-4 text-[2.4rem] leading-none sm:text-[4rem]">
+          Cinq salles
+        </h2>
+        <p className="mt-5 mb-14 max-w-prose text-lg text-texte-2">De l'entrée à la sortie, chaque salle a sa couleur.</p>
+        <PlanMusee />
       </section>
     </>
   )

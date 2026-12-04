@@ -1,4 +1,7 @@
-// Vercel Function entry point. All /api/* routes are rewritten here (see vercel.json).
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { handleApi } from '../server/app'
 
 export const config = { maxDuration: 30 }

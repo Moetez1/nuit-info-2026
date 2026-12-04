@@ -1,7 +1,6 @@
-/**
- * The museum's signature: a 40-year corridor. 2006 to 2026 is a solid line (verified archives),
- * 2026 to 2046 a dotted one (memories of the future). Purely decorative; the same facts are
- * stated in text right below for assistive technologies.
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
  */
 export function FriseHero() {
   return (

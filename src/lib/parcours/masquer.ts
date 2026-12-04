@@ -1,6 +1,7 @@
-// Masks personal data in the visitor's free text before anything is sent to the AI.
-// Runs in the browser (live preview of what will be sent) and again on the server.
-
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 interface Regle {
   nom: string
   motif: RegExp
@@ -20,18 +21,15 @@ const REGLES: Regle[] = [
   },
   {
     nom: 'numéro de téléphone',
-    // +33 6 12 34 56 78, 06.12.34.56.78, +216 20 123 456, 0612345678...
     motif: /(?:\+\d{1,3}[\s.-]?)?(?:\(?\d{1,4}\)?[\s.-]?){2,5}\d{2,4}/g,
     remplacement: '[téléphone masqué]',
   },
 ]
 
-/** Long digit runs left over (card, ID or account numbers). */
 const LONGS_NUMEROS = /\d[\d\s-]{7,}\d/g
 
 export interface TexteMasque {
   texte: string
-  /** Kinds of data that were masked (deduplicated, French labels). */
   masques: string[]
 }
 
@@ -45,8 +43,6 @@ export function masquerDonneesPerso(brut: string): TexteMasque {
 
   for (const regle of REGLES) {
     texte = texte.replace(regle.motif, (trouve) => {
-      // Phone rule: only mask sequences that really look like phone numbers (8+ digits),
-      // so "20 minutes" or "1 h 30" stay untouched.
       if (regle.nom === 'numéro de téléphone' && compterChiffres(trouve) < 8) return trouve
       masques.add(regle.nom)
       return regle.remplacement
@@ -62,15 +58,15 @@ export function masquerDonneesPerso(brut: string): TexteMasque {
   return { texte, masques: [...masques] }
 }
 
-/**
- * Prepares free text to be placed between <demande_visiteur> tags:
- * trims it, caps its length and removes angle brackets so it cannot close the tag.
- */
 export function nettoyerPrecision(brut: string, max: number): string {
   return brut
     .replace(/[<>]/g, ' ')
-    // eslint-disable-next-line no-control-regex -- removing control characters is the point
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .split('')
+    .filter((c) => {
+      const n = c.charCodeAt(0)
+      return n === 9 || n === 10 || n === 13 || (n >= 32 && n !== 127)
+    })
+    .join('')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, max)

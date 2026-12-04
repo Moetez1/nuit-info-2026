@@ -1,15 +1,17 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { useEffect } from 'react'
 
 const NOM_SITE = 'Musée des réussites 2006–2046'
 
-/** Sets the document title for the current page. */
 export function useTitre(titre: string | null): void {
   useEffect(() => {
     document.title = titre ? `${titre} | ${NOM_SITE}` : NOM_SITE
   }, [titre])
 }
 
-/** Scrolls to an element by id and moves keyboard focus to it. */
 export function allerA(id: string): boolean {
   const cible = document.getElementById(id)
   if (!cible) return false

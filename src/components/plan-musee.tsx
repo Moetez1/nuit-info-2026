@@ -1,40 +1,42 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { Link } from 'wouter'
+import { Embleme } from '@/components/embleme/embleme'
 import { OEUVRES } from '@/data/oeuvres'
 import { SALLES } from '@/data/salles'
+import { estSouvenir } from '@/data/types'
+import { PALETTES_SALLES } from '@/lib/palettes'
 
-/** The five rooms in visiting order, drawn like a floor plan of rooms opening onto each other. */
 export function PlanMusee() {
   return (
-    <ol className="grid border-2 border-encre bg-vitrine sm:grid-cols-5">
-      {SALLES.map((salle, i) => {
-        const oeuvres = OEUVRES.filter((o) => o.salle === salle.id)
-        const annees = oeuvres.map((o) => o.annee)
+    <ol className="grid gap-px overflow-hidden rounded-lg border border-ligne bg-ligne sm:grid-cols-5">
+      {SALLES.map((salle) => {
+        const oeuvres = OEUVRES.filter((o) => o.salle === salle.id).sort((a, b) => a.annee - b.annee)
+        const palette = PALETTES_SALLES[salle.id]
         return (
-          <li
-            key={salle.id}
-            className="group relative flex flex-col gap-2 border-encre p-5 not-last:border-b-2 focus-within:bg-platre hover:bg-platre sm:not-last:border-r-2 sm:not-last:border-b-0"
-          >
-            <span className="text-sm text-brume">Salle {salle.ordre}</span>
-            <h3 className="text-lg leading-tight font-bold" style={{ fontStretch: '108%' }}>
-              {/* The link covers the whole room (::after), but its name stays short for screen readers. */}
+          <li key={salle.id} className="group relative flex flex-col gap-3 bg-surface p-6 transition-colors hover:bg-surface-2 focus-within:bg-surface-2 sm:min-h-[22rem]">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: palette.principale }} />
+            <span className="text-sm text-texte-2">Salle {salle.ordre}</span>
+            <h3 className="text-xl leading-tight font-bold" style={{ fontStretch: '110%' }}>
               <Link
                 href={`/salles/${salle.id}`}
-                className="text-encre no-underline group-hover:underline after:absolute after:inset-0 after:content-['']"
+                className="text-texte no-underline after:absolute after:inset-0 after:content-[''] group-hover:text-[var(--teinte)]"
+                style={{ ['--teinte' as string]: palette.texte }}
               >
                 {salle.nom}
               </Link>
             </h3>
-            <p className="text-[0.9375rem] text-encre/85">{salle.description}</p>
-            <p className="mt-auto pt-2 text-sm text-brume">
-              {oeuvres.length} œuvres, de {Math.min(...annees)} à {Math.max(...annees)}
+            <p className="text-[0.9375rem] leading-relaxed text-texte-2">{salle.description}</p>
+            <div aria-hidden="true" className="mt-auto flex flex-wrap gap-1.5 pt-4">
+              {oeuvres.map((o) => (
+                <Embleme key={o.id} id={o.id} taille={34} className={estSouvenir(o) ? 'opacity-80' : ''} />
+              ))}
+            </div>
+            <p className="text-sm text-texte-2">
+              {oeuvres.length} œuvres, de {oeuvres[0].annee} à {oeuvres[oeuvres.length - 1].annee}
             </p>
-            {/* A doorway into the next room. */}
-            {i < SALLES.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute z-10 bg-vitrine group-hover:bg-platre max-sm:bottom-[-2px] max-sm:left-8 max-sm:h-[2px] max-sm:w-10 sm:top-8 sm:right-[-2px] sm:h-10 sm:w-[2px]"
-              />
-            )}
           </li>
         )
       })}

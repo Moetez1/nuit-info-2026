@@ -1,11 +1,11 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import type { ComponentProps, MouseEvent } from 'react'
 import { useLocation } from 'wouter'
 import { allerA } from '@/lib/navigation'
 
-/**
- * Link to a section of the home page ("/#composer"). Works from any page:
- * on the home page it scrolls, elsewhere it navigates and the home page scrolls on arrival.
- */
 export function LienAncre({ ancre, onClick, ...props }: ComponentProps<'a'> & { ancre: string }) {
   const [location, naviguer] = useLocation()
   function surClic(e: MouseEvent<HTMLAnchorElement>) {

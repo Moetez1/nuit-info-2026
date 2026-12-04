@@ -1,3 +1,7 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { describe, expect, it } from 'vitest'
 import { masquerDonneesPerso, nettoyerPrecision } from '../src/lib/parcours/masquer'
 

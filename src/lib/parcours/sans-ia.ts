@@ -1,6 +1,7 @@
-// Degraded mode: composes a visit with simple, predictable rules. No AI involved.
-// Used when the visitor asks for it, when the AI fails, and directly in the browser
-// when the server cannot be reached.
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { SALLES_PAR_ID } from '../../data/salles'
 import { estSouvenir, type Oeuvre } from '../../data/types'
 import {
@@ -20,7 +21,6 @@ function score(o: Oeuvre, d: DemandeVisite): number {
   return s
 }
 
-/** Walking order: rooms in museum order, then by year inside a room. */
 export function ordreDeVisite(a: Oeuvre, b: Oeuvre): number {
   return SALLES_PAR_ID[a.salle].ordre - SALLES_PAR_ID[b.salle].ordre || a.annee - b.annee
 }
@@ -48,13 +48,11 @@ export function choisirOeuvresSansIA(d: DemandeVisite, oeuvres: Oeuvre[]): Oeuvr
     total += o.dureeMin
   }
 
-  // The museum is about past AND future: make sure both are represented when possible.
   const aArchive = choisies.some((o) => !estSouvenir(o))
   const aSouvenir = choisies.some((o) => estSouvenir(o))
   if (choisies.length >= 2 && (!aArchive || !aSouvenir)) {
     const manquante = candidates.find((o) => estSouvenir(o) === aArchive && !choisies.includes(o))
     if (manquante) {
-      // Replace the lowest-ranked pick if the swap still fits the time budget.
       const retiree = choisies[choisies.length - 1]
       if (total - retiree.dureeMin + manquante.dureeMin <= d.duree) {
         choisies[choisies.length - 1] = manquante
@@ -63,6 +61,14 @@ export function choisirOeuvresSansIA(d: DemandeVisite, oeuvres: Oeuvre[]): Oeuvr
   }
 
   return choisies.sort(ordreDeVisite)
+}
+
+export function titreVisite(d: DemandeVisite): string {
+  const famille = d.besoins.includes('enfants') ? ' en famille' : ''
+  if (d.interets.length === 0) return `Une visite de ${d.duree} minutes${famille}`
+  const themes = d.interets.map((i) => LIBELLES_INTERETS[i].toLowerCase())
+  const liste = themes.length === 1 ? themes[0] : `${themes.slice(0, -1).join(', ')} et ${themes[themes.length - 1]}`
+  return `${liste.charAt(0).toUpperCase()}${liste.slice(1)}${famille}`
 }
 
 export function composerSansIA(
@@ -107,7 +113,6 @@ export function composerSansIA(
   }
 }
 
-/** Deterministic access tips, also appended to AI tours when the AI gives none. */
 export function conseilAcces(d: DemandeVisite): string | null {
   const conseils: string[] = []
   if (d.besoins.includes('fauteuil')) conseils.push('Toutes les salles sont de plain-pied ou accessibles par une rampe douce.')

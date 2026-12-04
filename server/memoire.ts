@@ -1,6 +1,7 @@
-// Small in-memory helpers. On Vercel they live as long as a function instance (minutes to hours):
-// good enough to save calls and absorb abuse during a hackathon, documented as a known limit.
-
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 export class CacheLRU<V> {
   readonly #max: number
   readonly #ttlMs: number
@@ -18,7 +19,6 @@ export class CacheLRU<V> {
       this.#entrees.delete(cle)
       return undefined
     }
-    // Refresh recency.
     this.#entrees.delete(cle)
     this.#entrees.set(cle, e)
     return e.valeur
@@ -39,7 +39,6 @@ export class CacheLRU<V> {
   }
 }
 
-/** Sliding-window limit per key (a hashed IP address). */
 export class LimiteurDebit {
   readonly #max: number
   readonly #fenetreMs: number
@@ -58,7 +57,6 @@ export class LimiteurDebit {
     }
     recents.push(maintenant)
     this.#appels.set(cle, recents)
-    // Forget idle visitors so the map does not grow forever.
     if (this.#appels.size > 5000) {
       for (const [k, v] of this.#appels) {
         if (v.every((t) => t <= maintenant - this.#fenetreMs)) this.#appels.delete(k)
@@ -68,7 +66,6 @@ export class LimiteurDebit {
   }
 }
 
-/** Stops calling the AI for a while after repeated failures, so visitors get an instant degraded answer. */
 export class Disjoncteur {
   readonly #seuil: number
   readonly #pauseMs: number
@@ -98,7 +95,6 @@ export class Disjoncteur {
   }
 }
 
-/** Daily cap on AI calls for one instance (cost and sobriety guard). */
 export class BudgetJournalier {
   readonly #max: number
   #jour = ''

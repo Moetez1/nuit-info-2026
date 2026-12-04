@@ -1,6 +1,10 @@
-import { CircleAlert, Info, Route, ShieldQuestion } from 'lucide-react'
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { forwardRef } from 'react'
 import { Link } from 'wouter'
+import { lancerVisite3D } from '@/components/couloir/couloir'
 import { OEUVRES } from '@/data/oeuvres'
 import { SALLES_PAR_ID } from '@/data/salles'
 import { estSouvenir } from '@/data/types'
@@ -10,6 +14,7 @@ import {
   LIBELLES_CONFIANCE,
   LIBELLES_DUREES,
   LIBELLES_INTERETS,
+  type Confiance,
   type ParcoursResultat,
 } from '@/lib/parcours/types'
 import { cn } from '@/lib/utils'
@@ -17,30 +22,28 @@ import { formaterNombre, nomModele, pluriel } from './format'
 
 const PAR_ID = new Map(OEUVRES.map((o) => [o.id, o]))
 
-const SENS_CONFIANCE = {
-  elevee: 'Votre demande est claire et la collection y répond bien.',
-  moyenne: 'Une partie de votre demande est mal couverte par la collection ou demande vérification.',
-  faible: 'Votre demande est ambiguë, hors sujet ou peu couverte : prenez ce parcours comme une suggestion.',
-} as const
+const NIVEAUX: Record<Confiance, number> = { faible: 1, moyenne: 2, elevee: 3 }
 
-function Provenance({ p }: { p: ParcoursResultat }) {
-  if (p.mode === 'sans-ia') {
-    return (
-      <div className="flex items-start gap-2 rounded-sm border border-incertain/40 bg-incertain/5 p-3 text-[0.9375rem]">
-        <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-incertain" />
-        <p>
-          <strong className="font-semibold">Composée sans IA.</strong> {p.raisonSansIA && EXPLICATIONS_SANS_IA[p.raisonSansIA]}{' '}
-          Les règles du musée ont choisi les œuvres d'après vos cases cochées. Aucun appel à l'IA.
-        </p>
-      </div>
-    )
-  }
+const SENS_CONFIANCE: Record<Confiance, string> = {
+  elevee: 'La collection répond bien à votre demande.',
+  moyenne: 'Une partie de votre demande est mal couverte.',
+  faible: 'Demande floue ou peu couverte. Prenez ce parcours comme une idée.',
+}
+
+function Jauge({ confiance }: { confiance: Confiance }) {
+  const n = NIVEAUX[confiance]
   return (
-    <p className="text-[0.9375rem] text-brume">
-      {p.depuisCache
-        ? `Même demande que tout à l'heure : parcours repris tel quel, sans nouvel appel à l'IA.`
-        : `Composée par ${nomModele(p.modele)} en 1 appel, en ${(p.dureeMs / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s, puis vérifiée par les règles du musée.`}
-    </p>
+    <div className="flex items-center gap-3">
+      <span aria-hidden="true" className="flex gap-1">
+        {[1, 2, 3].map((i) => (
+          <span key={i} className={cn('h-2 w-6 rounded-full', i <= n ? (n === 3 ? 'bg-succes' : 'bg-incertain') : 'bg-surface-2')} />
+        ))}
+      </span>
+      <p className="text-sm">
+        <span className="font-semibold">Confiance {LIBELLES_CONFIANCE[confiance]}.</span>{' '}
+        <span className="text-texte-2">{SENS_CONFIANCE[confiance]}</span>
+      </p>
+    </div>
   )
 }
 
@@ -48,69 +51,65 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
   function ResultatVisite({ parcours: p, onEffacer }, refTitre) {
     const premiere = p.etapes[0]?.oeuvreId
     return (
-      <section aria-labelledby="titre-visite" className="mt-8 space-y-5 border-t-2 border-encre pt-6 break-words">
-        <div className="space-y-1">
-          <h3 id="titre-visite" ref={refTitre} tabIndex={-1} className="titre-large text-2xl leading-tight outline-none">
+      <section aria-labelledby="titre-visite" className="apparaitre space-y-5 break-words p-5">
+        <div>
+          <h3 id="titre-visite" ref={refTitre} tabIndex={-1} className="titre-large text-2xl leading-tight">
             {p.titre}
           </h3>
-          <p className="text-[0.9375rem]">
-            {pluriel(p.etapes.length, 'étape')}, {p.dureeTotale} minutes pour {LIBELLES_DUREES[p.dureeDemandee]} disponibles.
+          <p className="mt-1 text-sm text-texte-2 tabular-nums">
+            {pluriel(p.etapes.length, 'étape')}, {p.dureeTotale} min sur {LIBELLES_DUREES[p.dureeDemandee]}.
           </p>
         </div>
 
-        <Provenance p={p} />
-
-        {p.mode === 'ia' && (
-          <div className={cn('flex items-start gap-2 text-[0.9375rem]', p.confiance !== 'elevee' && 'text-incertain')}>
-            <ShieldQuestion aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-            <p>
-              <strong className="font-semibold">Confiance du copilote : {LIBELLES_CONFIANCE[p.confiance]}.</strong>{' '}
-              {SENS_CONFIANCE[p.confiance]}
-            </p>
-          </div>
+        {p.mode === 'ia' ? (
+          <Jauge confiance={p.confiance} />
+        ) : (
+          <p className="flex items-center gap-3 text-sm text-texte-2">
+            <span aria-hidden="true" className="size-3 shrink-0 rounded-full border border-dashed border-texte-2" />
+            Composé par les règles du musée, sans IA.
+          </p>
         )}
 
-        {p.etapes.length > 0 && (
-          <ol className="space-y-4">
-            {p.etapes.map((e, i) => {
-              const o = PAR_ID.get(e.oeuvreId)
-              if (!o) return null
-              return (
-                <li key={e.oeuvreId} className="grid grid-cols-[2rem_1fr] gap-x-3">
-                  <span aria-hidden="true" className="chiffres-frise pt-0.5 text-2xl text-klein">
-                    {i + 1}
-                  </span>
-                  <div className="space-y-0.5">
-                    <Link
-                      href={`/oeuvres/${o.id}?visite=1`}
-                      className="font-semibold text-encre underline decoration-trait underline-offset-4 hover:decoration-klein"
-                    >
-                      {o.titre}
-                    </Link>
-                    <p className="text-sm text-brume">
-                      {o.annee}, salle « {SALLES_PAR_ID[o.salle].nom} », {e.minutes} min.{' '}
-                      {estSouvenir(o) ? 'Souvenir du futur.' : 'Archive vérifiée.'}
-                    </p>
-                    <p className="text-[0.9375rem]">{e.pourquoi}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        )}
+        <ol className="relative space-y-4 before:absolute before:top-2 before:bottom-2 before:left-[0.95rem] before:w-px before:bg-ligne">
+          {p.etapes.map((e, i) => {
+            const o = PAR_ID.get(e.oeuvreId)
+            if (!o) return null
+            const souvenir = estSouvenir(o)
+            return (
+              <li key={e.oeuvreId} className="relative grid grid-cols-[2rem_1fr] gap-x-3">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'relative z-10 flex size-8 items-center justify-center rounded-full text-sm font-bold',
+                    souvenir ? 'border border-dashed border-accent bg-fond text-accent' : 'bg-accent text-sur-accent',
+                  )}
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <Link href={`/oeuvres/${o.id}?visite=1`} className="lien font-semibold">
+                    {o.titre}
+                  </Link>
+                  <p className="text-xs text-texte-2">
+                    {o.annee}, {SALLES_PAR_ID[o.salle].nom}, {e.minutes} min.{' '}
+                    {souvenir ? <span className="text-accent">Souvenir du futur.</span> : 'Fait vérifié.'}
+                  </p>
+                  <p className="mt-1 text-[0.9375rem]">{e.pourquoi}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
 
-        {p.conseil && <p className="border-l-2 border-klein pl-3 text-[0.9375rem]">{p.conseil}</p>}
+        {p.conseil && <p className="rounded-md bg-surface-2 p-3 text-sm">{p.conseil}</p>}
 
         {(p.incertitudes.length > 0 || p.horsSujet) && (
-          <div className="space-y-2">
-            <h4 className="flex items-center gap-2 font-semibold text-incertain">
-              <CircleAlert aria-hidden="true" className="size-4" />
+          <div className="rounded-md border border-incertain/40 p-3">
+            <h4 className="text-sm font-semibold text-incertain">
               {p.mode === 'ia' ? "Ce dont le copilote n'est pas sûr" : 'À savoir'}
             </h4>
-            <ul className="list-disc space-y-1 pl-5 text-[0.9375rem]">
-              {p.horsSujet && (
-                <li>Une partie de votre demande ne concernait pas la visite du musée : le copilote ne l'a pas suivie.</li>
-              )}
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              {p.horsSujet && <li>Une partie de votre demande ne parlait pas de la visite. Le copilote ne l'a pas suivie.</li>}
               {p.incertitudes.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -119,69 +118,76 @@ export const ResultatVisite = forwardRef<HTMLHeadingElement, { parcours: Parcour
         )}
 
         {p.horsCollection.length > 0 && (
-          <div className="space-y-2">
-            <h4 className="font-semibold">Ce que le musée n'expose pas</h4>
-            <ul className="list-disc space-y-1 pl-5 text-[0.9375rem]">
+          <div className="rounded-md border border-ligne p-3">
+            <h4 className="text-sm font-semibold">
+              Absent du musée
+            </h4>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               {p.horsCollection.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p className="text-sm text-brume">Le copilote ne l'a pas inventé : ce n'est pas dans la collection.</p>
+            <p className="mt-2 text-xs text-texte-2">Le copilote ne l'a pas inventé.</p>
           </div>
         )}
 
-        <div className="flex flex-wrap gap-3 pt-1">
+        <div className="flex flex-wrap gap-2.5">
           {premiere && (
-            <Link
-              href={`/oeuvres/${premiere}?visite=1`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-klein px-5 font-semibold text-white no-underline hover:bg-encre"
-            >
-              <Route aria-hidden="true" className="size-4" />
+            <Link href={`/oeuvres/${premiere}?visite=1`} className="bouton bouton-accent no-underline">
               Commencer la visite
             </Link>
           )}
-          <button
-            type="button"
-            onClick={onEffacer}
-            className="inline-flex min-h-11 items-center rounded-sm border border-controle bg-vitrine px-5 font-medium hover:border-encre"
-          >
-            Effacer ce parcours
+          <button type="button" onClick={lancerVisite3D} className="bouton bouton-ligne">
+            Voir dans le couloir
+          </button>
+          <button type="button" onClick={onEffacer} className="bouton text-texte-2 hover:text-texte">
+            Effacer
           </button>
         </div>
 
-        <details className="rounded-sm border border-trait bg-platre/60 p-3 text-[0.9375rem]">
-          <summary className="font-medium">Ce qui a été envoyé à l'IA</summary>
-          {p.donneesEnvoyees ? (
-            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-              <dt className="text-brume">Durée</dt>
-              <dd>{LIBELLES_DUREES[p.donneesEnvoyees.duree]}</dd>
-              <dt className="text-brume">Intérêts</dt>
-              <dd>{p.donneesEnvoyees.interets.map((i) => LIBELLES_INTERETS[i]).join(', ') || 'aucun'}</dd>
-              <dt className="text-brume">Besoins</dt>
-              <dd>{p.donneesEnvoyees.besoins.map((b) => LIBELLES_BESOINS[b]).join(', ') || 'aucun'}</dd>
-              <dt className="text-brume">Précision</dt>
-              <dd className="break-words">{p.donneesEnvoyees.precision || 'aucune'}</dd>
-              {p.donneesEnvoyees.masques.length > 0 && (
-                <>
-                  <dt className="text-brume">Masqué</dt>
-                  <dd>{p.donneesEnvoyees.masques.join(', ')}</dd>
-                </>
-              )}
-              {p.jetons && (
-                <>
-                  <dt className="text-brume">Jetons</dt>
-                  <dd>
-                    {formaterNombre(p.jetons.entree)} lus (dont le catalogue du musée), {formaterNombre(p.jetons.sortie)}{' '}
-                    écrits
-                  </dd>
-                </>
-              )}
-            </dl>
-          ) : (
-            <p className="mt-2">
-              {p.depuisCache ? "Rien de nouveau : le parcours a été repris d'une demande identique." : "Rien : aucun appel à l'IA."}
+        <details className="rounded-md border border-ligne text-sm">
+          <summary className="px-3 py-2 font-medium">Comment ce parcours a été fait</summary>
+          <div className="space-y-3 border-t border-ligne px-3 py-3">
+            <p>
+              {p.mode === 'sans-ia'
+                ? `${p.raisonSansIA ? EXPLICATIONS_SANS_IA[p.raisonSansIA] : ''} Les règles du musée ont choisi d'après vos cases. Aucun appel à l'IA.`
+                : p.depuisCache
+                  ? "Même demande que tout à l'heure. Réponse reprise, sans nouvel appel à l'IA."
+                  : `${nomModele(p.modele)}, 1 appel, ${(p.dureeMs / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s. Puis vérifié par les règles du musée.`}
             </p>
-          )}
+            {p.donneesEnvoyees && (
+              <>
+                <p className="font-medium">Ce qui a été envoyé à l'IA :</p>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                  <dt className="text-texte-2">Durée</dt>
+                  <dd>{LIBELLES_DUREES[p.donneesEnvoyees.duree]}</dd>
+                  <dt className="text-texte-2">Thèmes</dt>
+                  <dd>{p.donneesEnvoyees.interets.map((i) => LIBELLES_INTERETS[i]).join(', ') || 'aucun'}</dd>
+                  <dt className="text-texte-2">Besoins</dt>
+                  <dd>{p.donneesEnvoyees.besoins.map((b) => LIBELLES_BESOINS[b]).join(', ') || 'aucun'}</dd>
+                  <dt className="text-texte-2">Texte</dt>
+                  <dd>{p.donneesEnvoyees.precision || 'aucun'}</dd>
+                  {p.donneesEnvoyees.masques.length > 0 && (
+                    <>
+                      <dt className="text-texte-2">Masqué</dt>
+                      <dd>{p.donneesEnvoyees.masques.join(', ')}</dd>
+                    </>
+                  )}
+                  {p.jetons && (
+                    <>
+                      <dt className="text-texte-2">Jetons</dt>
+                      <dd>
+                        {formaterNombre(p.jetons.entree)} lus, {formaterNombre(p.jetons.sortie)} écrits
+                      </dd>
+                    </>
+                  )}
+                </dl>
+              </>
+            )}
+            <Link href="/copilote" className="lien inline-block">
+              Comment marche notre copilote ?
+            </Link>
+          </div>
         </details>
       </section>
     )

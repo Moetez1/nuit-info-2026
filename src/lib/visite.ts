@@ -1,4 +1,7 @@
-// The visitor's current tour, kept for this browser tab only (sessionStorage, nothing sent anywhere).
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { useSyncExternalStore } from 'react'
 import type { ParcoursResultat } from '@/lib/parcours/types'
 
@@ -31,7 +34,6 @@ export function enregistrerVisite(p: ParcoursResultat | null): void {
     if (p) sessionStorage.setItem(CLE, JSON.stringify(p))
     else sessionStorage.removeItem(CLE)
   } catch {
-    // Storage unavailable (private mode): the tour simply won't follow the visitor between pages.
   }
   window.dispatchEvent(new Event(EVENEMENT))
 }

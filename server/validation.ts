@@ -1,3 +1,7 @@
+/*
+ * Musée des réussites 2006-2046
+ * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
+ */
 import { z } from 'zod'
 import { BESOINS, DUREES, PRECISION_MAX, type DemandeVisite } from '../src/lib/parcours/types'
 
@@ -15,7 +19,6 @@ export const SchemaDemande = z
 
 export type DemandeEntrante = z.infer<typeof SchemaDemande>
 
-/** Normalised copy: sorted, deduplicated arrays so equal requests share a cache entry. */
 export function normaliser(d: DemandeEntrante): DemandeVisite {
   return {
     duree: d.duree,
