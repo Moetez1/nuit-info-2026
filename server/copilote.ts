@@ -46,9 +46,9 @@ export function cleConfiguree(): boolean {
 export async function appelerGemini(d: DemandeVisite, precisionMasquee: string): Promise<ReponseModele> {
   const controleur = new AbortController()
   const minuteur = setTimeout(() => controleur.abort(), DELAI_MS)
-  let reponse
-  try {
-    reponse = await obtenirClient().models.generateContent({
+  const debut = Date.now()
+  const appeler = () =>
+    obtenirClient().models.generateContent({
       model: MODELE,
       contents: construireMessage(d, precisionMasquee),
       config: {
@@ -60,6 +60,16 @@ export async function appelerGemini(d: DemandeVisite, precisionMasquee: string):
         abortSignal: controleur.signal,
       },
     })
+  let reponse
+  try {
+    try {
+      reponse = await appeler()
+    } catch (e) {
+      const passager = !(e instanceof ApiError) || e.status >= 500
+      if (!passager || controleur.signal.aborted || Date.now() - debut > DELAI_MS / 2) throw e
+      await new Promise((r) => setTimeout(r, 400))
+      reponse = await appeler()
+    }
   } catch (e) {
     if (controleur.signal.aborted) throw new EchecCopilote('delai-depasse', 'timeout')
     if (e instanceof ApiError) {

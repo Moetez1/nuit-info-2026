@@ -1205,20 +1205,28 @@ function cleConfiguree() {
 async function appelerGemini(d, precisionMasquee) {
 	const controleur = new AbortController();
 	const minuteur = setTimeout(() => controleur.abort(), DELAI_MS);
+	const debut = Date.now();
+	const appeler = () => obtenirClient().models.generateContent({
+		model: MODELE,
+		contents: construireMessage(d, precisionMasquee),
+		config: {
+			systemInstruction: SYSTEME,
+			responseMimeType: "application/json",
+			responseJsonSchema: SCHEMA,
+			temperature: .4,
+			maxOutputTokens: MAX_JETONS_SORTIE,
+			abortSignal: controleur.signal
+		}
+	});
 	let reponse;
 	try {
-		reponse = await obtenirClient().models.generateContent({
-			model: MODELE,
-			contents: construireMessage(d, precisionMasquee),
-			config: {
-				systemInstruction: SYSTEME,
-				responseMimeType: "application/json",
-				responseJsonSchema: SCHEMA,
-				temperature: .4,
-				maxOutputTokens: MAX_JETONS_SORTIE,
-				abortSignal: controleur.signal
-			}
-		});
+		try {
+			reponse = await appeler();
+		} catch (e) {
+			if (!(!(e instanceof ApiError) || e.status >= 500) || controleur.signal.aborted || Date.now() - debut > DELAI_MS / 2) throw e;
+			await new Promise((r) => setTimeout(r, 400));
+			reponse = await appeler();
+		}
 	} catch (e) {
 		if (controleur.signal.aborted) throw new EchecCopilote("delai-depasse", "timeout");
 		if (e instanceof ApiError) {
