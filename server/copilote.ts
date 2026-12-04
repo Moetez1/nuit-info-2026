@@ -55,7 +55,7 @@ export async function appelerGemini(d: DemandeVisite, precisionMasquee: string):
         systemInstruction: SYSTEME,
         responseMimeType: 'application/json',
         responseJsonSchema: SCHEMA,
-        temperature: 0.4,
+        temperature: 0.3,
         maxOutputTokens: MAX_JETONS_SORTIE,
         abortSignal: controleur.signal,
       },

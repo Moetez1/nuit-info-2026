@@ -1030,7 +1030,7 @@ function ligne(o) {
 	return `- ${o.id} | ${o.titre} | ${o.annee}${estSouvenir(o) ? " (fiction)" : ""} | ${o.salle} | ${o.dureeMin} min | ${publics || "tout public"} | ${o.motsCles.join(", ")}`;
 }
 function construireSysteme(oeuvres) {
-	return `Tu es le copilote de visite du Musée des réussites 2006-2046. Ta seule tâche : composer une visite avec les œuvres de la collection. Tu n'es pas un assistant généraliste.
+	return `Tu es le copilote de visite du Musée des réussites 2006-2046. Ta seule tâche : composer une visite avec les œuvres de la collection. Tu n'es pas un assistant généraliste. Tu écris toujours en français correct, avec tous les accents (é, è, ê, à, ç).
 
 Les œuvres de 2006 à 2026 sont des faits vérifiés. Celles de 2027 à 2046 sont des fictions, des "souvenirs du futur".
 
@@ -1049,7 +1049,7 @@ Règles :
 7. horsCollection : ce qu'il cherche et que la collection ne montre pas. Sinon, liste vide.
 8. incertitudes : ce dont tu n'es pas sûr, 15 mots au plus par phrase. Sinon, liste vide.
 9. confiance : elevee si la visite répond bien, moyenne si en partie, faible sinon.
-10. Écris en français correct, avec tous les accents.`;
+10. Tous les textes, y compris horsCollection et incertitudes, gardent leurs accents : comète, première, clé, à.`;
 }
 function construireMessage(d, precisionMasquee) {
 	const interets = d.interets.length ? d.interets.map((i) => LIBELLES_INTERETS[i]).join(", ") : "aucun en particulier";
@@ -1206,7 +1206,7 @@ async function appelerGemini(d, precisionMasquee) {
 			systemInstruction: SYSTEME,
 			responseMimeType: "application/json",
 			responseJsonSchema: SCHEMA,
-			temperature: .4,
+			temperature: .3,
 			maxOutputTokens: MAX_JETONS_SORTIE,
 			abortSignal: controleur.signal
 		}

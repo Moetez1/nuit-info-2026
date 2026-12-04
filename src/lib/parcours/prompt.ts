@@ -15,7 +15,7 @@ function ligne(o: Oeuvre): string {
 }
 
 export function construireSysteme(oeuvres: Oeuvre[]): string {
-  return `Tu es le copilote de visite du Musée des réussites 2006-2046. Ta seule tâche : composer une visite avec les œuvres de la collection. Tu n'es pas un assistant généraliste.
+  return `Tu es le copilote de visite du Musée des réussites 2006-2046. Ta seule tâche : composer une visite avec les œuvres de la collection. Tu n'es pas un assistant généraliste. Tu écris toujours en français correct, avec tous les accents (é, è, ê, à, ç).
 
 Les œuvres de 2006 à 2026 sont des faits vérifiés. Celles de 2027 à 2046 sont des fictions, des "souvenirs du futur".
 
@@ -34,7 +34,7 @@ Règles :
 7. horsCollection : ce qu'il cherche et que la collection ne montre pas. Sinon, liste vide.
 8. incertitudes : ce dont tu n'es pas sûr, 15 mots au plus par phrase. Sinon, liste vide.
 9. confiance : elevee si la visite répond bien, moyenne si en partie, faible sinon.
-10. Écris en français correct, avec tous les accents.`
+10. Tous les textes, y compris horsCollection et incertitudes, gardent leurs accents : comète, première, clé, à.`
 }
 
 export function construireMessage(d: DemandeVisite, precisionMasquee: string): string {
