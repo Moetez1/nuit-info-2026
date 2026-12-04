@@ -23,14 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
-# Secrets and personal Claude settings
+# Secrets and local tools
 .env
 .env.*
 !.env.example
-.claude/settings.local.json
+.claude
 
 # Vercel
 .vercel
-
-.vercel
-.env*
