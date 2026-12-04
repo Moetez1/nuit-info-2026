@@ -2,7 +2,7 @@
  * Musée des réussites 2006-2046
  * Code écrit pendant la Nuit de l'Info 2026 par l'équipe EPI_CyberStein.
  */
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'wouter'
 import { OEUVRES } from '@/data/oeuvres'
 import { PHOTOS } from '@/data/photos'
@@ -14,7 +14,9 @@ import { mouvementActif, useMouvement } from '@/lib/mouvement'
 import { paletteDe } from '@/lib/palettes'
 import { useVisite } from '@/lib/visite'
 import { cn } from '@/lib/utils'
+import { Portail } from './portail'
 import type { SceneCouloir } from './scene'
+import './couloir.css'
 
 const EVENEMENT_VISITE_3D = 'musee-2046:visite-3d'
 
@@ -36,29 +38,19 @@ function plusProche(annee: number): string | null {
   return Math.abs(meilleure.annee - annee) <= 1 ? meilleure.id : null
 }
 
-export function Tunnel() {
-  return (
-    <span aria-hidden="true" className="tunnel">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="tunnel-aretes">
-        <line x1="0" y1="0" x2="44" y2="44" />
-        <line x1="100" y1="0" x2="56" y2="44" />
-        <line x1="0" y1="100" x2="44" y2="56" />
-        <line x1="100" y1="100" x2="56" y2="56" />
-      </svg>
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
-  )
-}
+const TITRE = 'Quarante ans de réussites humaines.'
+const P_ENTREE = 0.16
+const ANNEE_ENTREE = Math.round(2006 + P_ENTREE * 40)
+
+let introJouee = false
 
 export function Couloir() {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const scene = useRef<SceneCouloir | null>(null)
   const refAnnee = useRef<HTMLSpanElement>(null)
+  const refChiffres = useRef<HTMLParagraphElement>(null)
+  const sautAnnee = useRef(false)
   const refGlissiere = useRef<HTMLInputElement>(null)
   const cible = useRef(0)
   const [entre, setEntre] = useState(false)
@@ -67,6 +59,8 @@ export function Couloir() {
   const [survol, setSurvol] = useState<string | null>(null)
   const [pret, setPret] = useState(false)
   const [sans3D, setSans3D] = useState(false)
+  const [passage, setPassage] = useState(false)
+  const [intro] = useState(() => !introJouee)
   const [, naviguer] = useLocation()
   const visite = useVisite()
   const mouvement = useMouvement()
@@ -154,6 +148,10 @@ export function Couloir() {
     const image = (maintenant: number) => {
       const dt = Math.min(0.05, (maintenant - avant) / 1000)
       avant = maintenant
+      if (sautAnnee.current) {
+        sautAnnee.current = false
+        affichee = cible.current
+      }
       affichee = mouvement ? affichee + (cible.current - affichee) * Math.min(1, dt * 4) : cible.current
       const annee = Math.round(2006 + affichee * 40)
       if (annee !== derniere) {
@@ -187,6 +185,10 @@ export function Couloir() {
   }, [mouvement, sans3D])
 
   useEffect(() => {
+    introJouee = true
+  }, [])
+
+  useEffect(() => {
     scene.current?.setMouvement(mouvement)
   }, [mouvement, pret])
 
@@ -200,6 +202,18 @@ export function Couloir() {
     const parcours = el.offsetHeight - window.innerHeight
     const haut = el.getBoundingClientRect().top + window.scrollY
     window.scrollTo({ top: haut + p * parcours, behavior: doux && !preferenceReduite() ? 'smooth' : 'auto' })
+  }
+
+  function sauter() {
+    setPassage(true)
+    allerAP(P_ENTREE)
+    cible.current = P_ENTREE
+    sautAnnee.current = true
+  }
+
+  function arriver() {
+    setPassage(false)
+    refGlissiere.current?.focus({ preventScroll: true })
   }
 
   useEffect(() => {
@@ -264,32 +278,47 @@ export function Couloir() {
         <div
           aria-hidden="true"
           className={cn(
-            'voile-hero pointer-events-none absolute inset-0 transition-opacity duration-1000',
+            'voile-hero pointer-events-none absolute inset-0 transition-opacity',
+            passage ? 'duration-0' : 'duration-1000',
             entre ? 'opacity-0' : 'opacity-100',
           )}
         />
 
-        <div className="pointer-events-none relative z-10 h-full">
+        <div className={cn('pointer-events-none relative z-10 h-full', intro && 'entree')}>
           <div className="contenu pt-28 sm:pt-40">
             <div
-              className={cn('max-w-2xl transition-opacity duration-700', entre ? 'opacity-0' : 'opacity-100')}
+              className={cn('max-w-2xl transition-opacity', passage ? 'duration-0' : 'duration-700', entre ? 'opacity-0' : 'opacity-100')}
               inert={entre || undefined}
             >
-              <p className="text-sm tracking-[0.2em] text-texte-2 uppercase">De 2006 à 2046</p>
-              <h1 id="titre-page" tabIndex={-1} className="titre-large mt-5 text-[2.6rem] leading-[1] sm:text-[4.5rem]">
-                Quarante ans de réussites humaines.
+              <h1 id="titre-page" tabIndex={-1} className="titre-large text-[2.6rem] leading-[1] sm:text-[4.5rem]">
+                <span className="sr-only">{TITRE}</span>
+                <span aria-hidden="true">
+                  {TITRE.split(' ').map((mot, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && ' '}
+                      <span className="entree-mot" style={{ '--i': i } as CSSProperties}>
+                        <span>{mot}</span>
+                      </span>
+                    </Fragment>
+                  ))}
+                </span>
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-texte-2">
-                Vingt ans de faits vérifiés, vingt ans de souvenirs du futur. Faites défiler pour avancer dans le temps.
+              <p className="entree-texte mt-6 max-w-md text-lg leading-relaxed text-texte-2">
+                Vingt ans de faits vérifiés, de 2006 à 2026. Vingt ans de souvenirs du futur, jusqu'en 2046. Faites défiler pour
+                avancer dans le temps.
               </p>
               <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-3">
-                <LienAncre ancre="composer" className="bouton bouton-accent no-underline">
+                <LienAncre ancre="composer" className="bouton bouton-accent entree-bouton no-underline">
                   Composer ma visite
                 </LienAncre>
-                <button type="button" onClick={() => allerAP(0.16, true)} className="bouton bouton-tunnel">
-                  <Tunnel />
-                  <span className="relative">Entrer dans le couloir</span>
-                </button>
+                <Portail
+                  actif={!entre}
+                  intro={intro}
+                  arrivee={ANNEE_ENTREE}
+                  compteur={refChiffres}
+                  surSaut={sauter}
+                  surArrivee={arriver}
+                />
               </div>
             </div>
           </div>
@@ -298,12 +327,13 @@ export function Couloir() {
             <div className="contenu pb-6 sm:pb-12">
               <div
                 className={cn(
-                  'grid items-end gap-x-10 gap-y-4 transition-opacity duration-700 sm:grid-cols-[auto_minmax(0,1fr)]',
+                  'grid items-end gap-x-10 gap-y-4 transition-opacity sm:grid-cols-[auto_minmax(0,1fr)]',
+                  passage ? 'duration-0' : 'duration-700',
                   entre ? 'opacity-100' : 'opacity-0',
                 )}
                 inert={!entre || undefined}
               >
-                <p aria-hidden="true" className={cn('chiffres text-[4.5rem] sm:text-[8rem]', futur && 'chiffres-contour')}>
+                <p ref={refChiffres} aria-hidden="true" className={cn('chiffres text-[4.5rem] sm:text-[8rem]', futur && 'chiffres-contour')}>
                   <span ref={refAnnee}>2006</span>
                 </p>
                 <div className="min-h-[6.5rem] sm:pb-3">
@@ -323,7 +353,9 @@ export function Couloir() {
                 </div>
               </div>
 
-              <label className={cn('pointer-events-auto mt-6 block transition-opacity duration-700', entre ? 'opacity-100' : 'opacity-60')}>
+              <label
+                className={cn('entree-frise pointer-events-auto mt-6 block transition-opacity duration-700', entre ? 'opacity-100' : 'opacity-60')}
+              >
                 <span className="sr-only">Année affichée dans le couloir</span>
                 <input
                   ref={refGlissiere}
@@ -336,7 +368,7 @@ export function Couloir() {
                   className="glissiere-temps w-full"
                 />
               </label>
-              <div aria-hidden="true" className="mt-2 flex justify-between text-xs text-texte-2">
+              <div aria-hidden="true" className="entree-frise mt-2 flex justify-between text-xs text-texte-2">
                 <span>2006</span>
                 <span className={epoque === 'present' ? 'text-accent' : ''}>2026, aujourd'hui</span>
                 <span>2046</span>
